@@ -73,9 +73,9 @@ button:disabled,input:disabled {
 }
 
 .wrap {
-  width:min(1440px,100%);
+  width:min(1600px,100%);
   margin:auto;
-  padding-inline:clamp(16px,4.5vw,72px);
+  padding-inline:clamp(12px,2.8vw,45px);
 }
 
 .sitehead {
@@ -125,7 +125,7 @@ button:disabled,input:disabled {
 }
 
 .hero {
-  padding:clamp(28px,4vw,61px) 0 clamp(23px,3vw,39px);
+  padding:clamp(24px,3vw,45px) 0 clamp(19px,2vw,30px);
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
@@ -148,7 +148,7 @@ button:disabled,input:disabled {
 
 .explorer {
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(260px,27%);
+  grid-template-columns:minmax(0,1fr) clamp(255px,24%,340px);
   gap:0;
   border:1px solid #aabbb4;
   border-radius:15px;
@@ -173,7 +173,7 @@ button:disabled,input:disabled {
 
 .screen canvas {
   width:100%;
-  height:clamp(360px,34vw,510px);
+  height:clamp(430px,43vw,650px);
   display:block;
   touch-action:none;
   cursor:grab;
@@ -285,8 +285,19 @@ button:disabled,input:disabled {
   accent-color:#8bdada;
 }
 
-.layer:last-child input {
+#ghost-toggle {
   accent-color:#ffad9b;
+}
+
+.tube-scale {
+  pointer-events:auto;
+  padding:2px 3px;
+  border:1px solid #56727b;
+  border-radius:4px;
+  background:#142c36;
+  color:#abe7fc;
+  font:inherit;
+  cursor:pointer;
 }
 
 .legend-line {
@@ -621,10 +632,22 @@ tbody tr[data-active="true"] td:first-child {
 
 @media(min-width:1500px) {
   .hero {
-    padding-top:65px;
+    padding-top:45px;
   }
   .hero h1 {
     font-size:81px;
+  }
+}
+
+@media(min-width:861px) and (max-height:820px) {
+  .nav {
+    height:48px;
+  }
+  .hero {
+    padding-block:19px 17px;
+  }
+  .screen canvas {
+    height:clamp(370px,min(43vw,calc(100svh - 225px)),610px);
   }
 }
 
@@ -644,7 +667,7 @@ tbody tr[data-active="true"] td:first-child {
     gap:11px;
   }
   .screen canvas {
-    height:360px;
+    height:408px;
   }
   .navlinks {
     gap:14px;
@@ -656,7 +679,7 @@ tbody tr[data-active="true"] td:first-child {
 
 @media(max-width:680px) {
   .wrap {
-    padding-inline:14px;
+    padding-inline:9px;
   }
   .nav {
     height:51px;
@@ -691,7 +714,7 @@ tbody tr[data-active="true"] td:first-child {
     border-radius:11px;
   }
   .screen canvas {
-    height:clamp(287px,68vw,375px);
+    height:clamp(317px,80vw,430px);
   }
   .toolbar {
     top:10px;
@@ -881,10 +904,17 @@ tbody tr[data-active="true"] td:first-child {
          </i>
          Reference
         </span>
-        <label class="legend-item layer" id="plan-key">
-         <input checked id="tube-toggle" type="checkbox">
-         Prediction tube
-        </label>
+        <span class="legend-item" id="plan-key">
+         <label class="legend-item layer">
+          <input checked id="tube-toggle" type="checkbox">
+          Prediction tube
+         </label>
+         <select aria-label="Tube radius display scale" title="Visual radius multiplier. Choose 1× for the model radius." class="tube-scale" id="tube-scale">
+          <option value="1">1× radius</option>
+          <option value="2">2× radius</option>
+          <option selected value="4">4× radius</option>
+         </select>
+        </span>
         <label class="legend-item layer" id="ghost-key">
          <input checked id="ghost-toggle" type="checkbox">
          RL only

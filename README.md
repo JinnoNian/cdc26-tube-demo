@@ -8,7 +8,7 @@ A learned waypoint policy asks a quadrotor to fly near the boundaries of its air
 
 [![Recorded three-dimensional flight trajectories and quadrotor](media/flight-preview.gif)](https://jinnonian.github.io/cdc26-tube-demo/)
 
-The browser opens on a simulated four-rotor aircraft with attitude and motor dynamics. Choose the contraction filter, move the timeline to the first turn and inspect the predicted tube. Then switch to either Lipschitz filter at the same instant to see where its pilot ends up. The preview above shows the corresponding six-state prediction-model experiment. [High-resolution still](media/flight-preview.png).
+The browser opens on a simulated four-rotor aircraft with attitude and motor dynamics. The ground grid extends past the geofence so you can see where a trajectory crosses the wall. The blue tube starts at **4× display radius**. Choose **1× radius** to compare its physical width with the geofence, or **Inspect tube** to read the model radius in metres. Switch to either Lipschitz filter at the same instant to compare the flight paths. The preview above shows the corresponding six-state prediction-model experiment. [High-resolution still](media/flight-preview.png).
 
 This is the companion to **Contraction-Tightened Tube-Free Robust Predictive Safety Filter**, Jiaxun Sun and Hengyu Xue, IEEE CDC 2026. The paper reports inverted-pendulum experiments. All drone results below come from this separate simulation. [Explore the original contraction-tube figure](https://jinnonian.github.io/cdc26-tube-demo/tube.html).
 

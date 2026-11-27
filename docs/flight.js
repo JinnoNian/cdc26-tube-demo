@@ -19,6 +19,8 @@
   const plants = byId('plant');
   const horizons = byId('horizon');
   const scrub = byId('scrub');
+  const tubeToggle = byId('tube-toggle');
+  const tubeScale = byId('tube-scale');
   const rigid = window.RIGID_FLIGHT;
   const labels = {
     rl: 'Unfiltered RL',
@@ -64,7 +66,7 @@
   let active = 'contraction', plant = rigid?.flights ? 'guarded' : 'outer',
       horizon = data.longHorizon?.horizon || data.horizon, step = 0, playing = false, last = null,
       frame = 0;
-  const homeCamera = {yaw: -.53, pitch: .50, zoom: 1};
+  const homeCamera = {yaw: .68, pitch: .36, zoom: 1};
   let camera = {...homeCamera};
   let dirty = true, lastDrawn = '';
   const pointers = new Map();
@@ -241,27 +243,28 @@
     for (let y = 0; y < 2; y++)
       for (let x = 0; x < 2; x++)
         corners.push([bound[0][x], bound[1][y], bound[2][z]]);
-  function projector(w, h, localPoints) {
+  function projector(w, h, position, plan, radiusScale) {
     const c = Math.cos(camera.yaw), s = Math.sin(camera.yaw), cp = Math.cos(camera.pitch),
           sp = Math.sin(camera.pitch);
-    let origin = middle, fitPoints = corners;
-    if (detail && localPoints.length) {
-      const bounds = [0, 1, 2].map(
-          a => [Math.min(...localPoints.map(p => p[a])), Math.max(...localPoints.map(p => p[a]))]);
-      origin = bounds.map(([lo, hi]) => (lo + hi) / 2);
-      const r = Math.max(.45, ...bounds.map(([lo, hi]) => (hi - lo) * .65));
-      fitPoints = [...Array(8)].map((_, i) => origin.map((x, a) => x + (((i >> a) & 1) ? r : -r)));
-    }
     const view = point => {
-      const [x, y, z] = subtract(point, origin);
+      const [x, y, z] = subtract(point, middle);
       return [c * x + s * y, -s * sp * x + c * sp * y + cp * z, s * cp * x - c * cp * y + sp * z];
     };
-    const v = fitPoints.map(view);
-    const ext = a => [Math.min(...v.map(p => p[a])), Math.max(...v.map(p => p[a]))];
-    const [x0, x1] = ext(0), [y0, y1] = ext(1), padX = w < 500 ? 12 : 35, padTop = 52,
-               padBottom = w < 500 ? 36 : 40;
+    const closeup = detail && plan;
+    const points = closeup ? [...plan.centers, position] : corners;
+    const projected = points.map(view);
+    // Orthographic support balls project to disks. Fit their displayed rims in the close-up.
+    const radii = closeup ? [...plan.radii.map(r => r * radiusScale), 0] : points.map(() => 0);
+    const ext = a => [
+      Math.min(...projected.map((p, i) => p[a] - radii[i])),
+      Math.max(...projected.map((p, i) => p[a] + radii[i]))
+    ];
+    const [x0, x1] = ext(0), [y0, y1] = ext(1);
+    const padX = closeup ? 36 : (w < 500 ? 14 : 32);
+    const padTop = closeup ? 78 : 48, padBottom = w < 500 ? 44 : 39;
     const scale =
-        Math.max(3, Math.min((w - 2 * padX) / (x1 - x0), (h - padTop - padBottom) / (y1 - y0))) *
+        Math.max(3, Math.min((w - 2 * padX) / Math.max(1.3, x1 - x0),
+                            (h - padTop - padBottom) / Math.max(1.3, y1 - y0))) *
         camera.zoom;
     const centerX = w / 2 - (x0 + x1) * scale / 2,
           centerY = (h + padTop - padBottom) / 2 + (y0 + y1) * scale / 2;
@@ -318,6 +321,17 @@
 
   function volume(project, location) {
     const p = corners.map(project);
+    // Context outside the flight box helps distinguish a wall crossing from the edge of the map.
+    const zFloor = bound[2][0];
+    const [west, east] = [Math.floor(bound[0][0] - 2), Math.ceil(bound[0][1] + 2)];
+    const [south, north] = [Math.floor(bound[1][0] - 2), Math.ceil(bound[1][1] + 2)];
+    const ground = (x, y) => project([x, y, zFloor]);
+    fill([ground(west, south), ground(east, south), ground(east, north), ground(west, north)],
+         'rgba(51,82,88,.34)');
+    for (let x = west; x <= east; x++)
+      stroke([ground(x, south), ground(x, north)], 'rgba(128,170,176,.18)', .7);
+    for (let y = south; y <= north; y++)
+      stroke([ground(west, y), ground(east, y)], 'rgba(128,170,176,.18)', .7);
     fill([p[0], p[1], p[3], p[2]], 'rgba(31,65,68,.73)');
     const faces = [[0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]];
     faces.map(f => ({f, depth: f.reduce((v, k) => v + p[k][2], 0) / 4}))
@@ -346,17 +360,10 @@
         stroke(face, 'rgba(255,178,137,.69)', 1.25, true);
       }
     }
-    const grid = 10;
-    for (let j = 0; j <= grid; j++) {
-      const x = mix(bound[0][0], bound[0][1], j / grid),
-            y = mix(bound[1][0], bound[1][1], j / grid), z = bound[2][0];
-      stroke(
-          [project([x, bound[1][0], z]), project([x, bound[1][1], z])], 'rgba(146,195,184,.20)',
-          .75);
-      stroke(
-          [project([bound[0][0], y, z]), project([bound[0][1], y, z])], 'rgba(146,195,184,.20)',
-          .75);
-    }
+    for (let x = Math.ceil(bound[0][0]); x < bound[0][1]; x++)
+      stroke([ground(x, bound[1][0]), ground(x, bound[1][1])], 'rgba(158,207,189,.30)', .8);
+    for (let y = Math.ceil(bound[1][0]); y < bound[1][1]; y++)
+      stroke([ground(bound[0][0], y), ground(bound[0][1], y)], 'rgba(158,207,189,.30)', .8);
     for (const [a, b] of [
              [0, 1], [1, 3], [3, 2], [2, 0], [0, 4], [1, 5], [2, 6], [3, 7], [4, 5], [5, 7], [7, 6],
              [6, 4]]) {
@@ -372,14 +379,13 @@
       const edge = p.slice(0, 4).reduce((left, pt, i) => pt[0] < p[left][0] ? i : left, 0);
       const floor = corners[edge];
       ctx.font = '10px ui-monospace, monospace';
-      ctx.textAlign = 'right';
       ctx.fillStyle = '#b8cecf';
       for (const z of [bound[2][0], middle[2], bound[2][1]]) {
         const [x, y] = project([floor[0], floor[1], z]);
-        if (x < 22)
-          continue;
-        stroke([[x - 4, y], [x, y]], '#85a5a9', 1);
-        ctx.fillText(z + ' m', x - 7, y + 3);
+        const direction = x < 43 ? 1 : -1;
+        ctx.textAlign = direction > 0 ? 'left' : 'right';
+        stroke([[x + direction * 4, y], [x, y]], '#85a5a9', 1);
+        ctx.fillText(z + ' m', x + direction * 7, y + 3);
       }
     }
   }
@@ -411,7 +417,7 @@
     const plan = f?.plans?.[k];
     return plan && plan.centers?.length && plan.centers.every(finitePoint) ? plan : null;
   }
-  function prediction(project, scale, plan) {
+  function prediction(project, scale, plan, radiusScale) {
     if (!plan)
       return;
     const pts = plan.centers.map(project);
@@ -424,28 +430,44 @@
         const p = pts[i], prev = pts[Math.max(0, i - 1)],
               next = pts[Math.min(pts.length - 1, i + 1)];
         const dx = next[0] - prev[0], dy = next[1] - prev[1], mag = Math.hypot(dx, dy),
-              r = Math.max(0, rr[i]) * scale;
+              r = Math.max(0, rr[i]) * radiusScale * scale;
         if (!Number.isFinite(r))
           continue;
         const nx = mag > 1e-6 ? -dy / mag : 0, ny = mag > 1e-6 ? dx / mag : 1;
         left.push([p[0] + nx * r, p[1] + ny * r]);
         right.push([p[0] - nx * r, p[1] - ny * r]);
       }
-      fill([...left, ...right.slice().reverse()], 'rgba(98,198,230,.17)');
-      stroke(left, 'rgba(135,223,244,.50)', 1);
-      stroke(right, 'rgba(135,223,244,.50)', 1);
+      fill([...left, ...right.slice().reverse()], 'rgba(83,193,231,.24)');
+      stroke(left, 'rgba(151,230,252,.72)', 1.15);
+      stroke(right, 'rgba(151,230,252,.72)', 1.15);
       if (detail && Number.isFinite(rr[rr.length - 1])) {
         ctx.font = '11px ui-monospace, monospace';
         ctx.textAlign = 'left';
         ctx.fillStyle = colors.prediction;
-        ctx.fillText('Final radius ' + format(rr[rr.length - 1], 3) + ' m', 16, 62);
+        ctx.fillText('Model radius ' + format(rr[rr.length - 1], 3) + ' m at horizon end', 16, 62);
       }
       const stride = Math.max(1, Math.ceil(pts.length / 11));
       for (let i = 1; i < pts.length; i++)
         if (i % stride === 0 || i === pts.length - 1) {
-          const r = rr[i] * scale;
-          if (r > .3)
-            disk(pts[i], r, r, 'rgba(106,203,232,.035)', 'rgba(153,218,241,.30)');
+          const radius = rr[i] * radiusScale;
+          if (radius * scale <= .3)
+            continue;
+          const center = plan.centers[i];
+          const tangent = subtract(plan.centers[Math.min(i + 1, pts.length - 1)], plan.centers[i - 1]);
+          if (length(tangent) > 1e-6) {
+            // Cross sections perpendicular to the nominal path give depth as the camera rotates.
+            const forward = unit(tangent);
+            const u = unit(cross(forward, Math.abs(forward[2]) < .85 ? [0, 0, 1] : [1, 0, 0]));
+            const v = cross(forward, u);
+            const ring = Array.from({length: 30}, (_, j) => {
+              const angle = j * 2 * Math.PI / 30;
+              return project(center.map((c, axis) =>
+                  c + radius * (Math.cos(angle) * u[axis] + Math.sin(angle) * v[axis])));
+            });
+            stroke(ring, 'rgba(164,231,250,.68)', .95, true);
+          }
+          disk(pts[i], radius * scale, radius * scale, 'rgba(106,203,232,.028)',
+               i === pts.length - 1 ? 'rgba(174,233,252,.66)' : 'rgba(153,218,241,.16)');
         }
     }
     ctx.setLineDash([3, 4]);
@@ -472,7 +494,7 @@
       const lateral = unit(cross(up, [1, 0, 0]));
       basis = [unit(cross(lateral, up)), lateral, up];
     }
-    const arm = clamp(w * .056, 23, 39) / scale;
+    const arm = clamp(w * .035, 13, 23) / scale;
     const local = (x, y, z) => add(
         pos, times([0, 1, 2].map(i => basis[0][i] * x + basis[1][i] * y + basis[2][i] * z), arm));
     const at = (x, y, z) => project(local(x, y, z));
@@ -562,14 +584,14 @@
   function drawScene(f, k, t) {
     const [w, h] = fit(canvas, ctx);
     const plan = k < finalStep() ? previousPlan(f, transitions(k)) : null;
-    const localPoints = f?.positions?.[k] ? [f.positions[k]] : [];
-    if (plan) {
-      for (let j = 0; j < plan.centers.length; j++) {
-        const p = plan.centers[j], r = plan.radii?.[j] || 0;
-        localPoints.push(p.map(v => v + r), p.map(v => v - r));
-      }
+    const radiusScale = Number(tubeScale.value);
+    const visiblePlan = tubeToggle.checked ? plan : null;
+    if (detail && !visiblePlan) {
+      detail = false;
+      camera.zoom = 1;
+      byId('focus').setAttribute('aria-pressed', 'false');
     }
-    const {project, scale} = projector(w, h, localPoints);
+    const {project, scale} = projector(w, h, f?.positions?.[k], visiblePlan, radiusScale);
     ctx.clearRect(0, 0, w, h);
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
@@ -589,14 +611,15 @@
     const pos = f?.positions;
     byId('empty').hidden = !!pos?.length;
     byId('plan-key').hidden = active === 'rl';
-    byId('focus').disabled = !localPoints.length;
+    tubeScale.disabled = !visiblePlan;
+    byId('focus').disabled = !visiblePlan;
     byId('focus').textContent = detail ? 'Full room' : 'Inspect tube';
     if (pos?.length) {
       const trajectory = pos.map(project);
       stroke(trajectory, 'rgba(129,210,172,.27)', 1.45);
       const near = lerp(pos[k], pos[Math.min(k + 1, pos.length - 1)], t);
-      if (byId('tube-toggle').checked)
-        prediction(project, scale, plan);
+      if (visiblePlan)
+        prediction(project, scale, plan, radiusScale);
       const stops = trajectory.slice(0, k + 1);
       stops.push(project(near));
       stroke(stops, 'rgba(86,224,159,.15)', 6.0);
@@ -701,7 +724,7 @@
     scrub.disabled = !lastStep;
     byId('play').disabled = !lastStep;
     byId('method-copy').textContent =
-        'At each step the filter searches for a constrained backup plan with a first action close to the policy request. Ancillary feedback and a contraction metric bound the tracking error along the plan. The blue line joins nominal predictions. Each sampled position bound appears at true scale. Select Inspect tube to see its final radius.';
+        'At each step the filter searches for a constrained backup plan with a first action close to the policy request. Ancillary feedback and a contraction metric bound the tracking error along the plan. Blue rings show the predicted position bounds around the nominal path. Select 1× for their physical radius, or Inspect tube to read the final model radius in metres.';
     const reserve = plant === 'guarded';
     byId('model-note').textContent = isRigid() ?
         (reserve ? 'Empirical rigid-body replay · common lag reserve on.' :
@@ -784,7 +807,8 @@
     setController();
     stateChanged();
   });
-  byId('tube-toggle').addEventListener('change', requestDraw);
+  tubeToggle.addEventListener('change', requestDraw);
+  tubeScale.addEventListener('change', requestDraw);
   byId('ghost-toggle').addEventListener('change', requestDraw);
   const zoomBy = f => {
     camera.zoom = clamp(camera.zoom * f, .6, 3.1);

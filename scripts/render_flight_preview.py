@@ -21,6 +21,7 @@ MINT = (112, 246, 194)
 CORAL = (255, 149, 125)
 BLUE = (124, 201, 224)
 GOLD = (255, 205, 140)
+TUBE_RADIUS_DISPLAY_SCALE = 4
 
 
 @lru_cache(maxsize=None)
@@ -75,11 +76,11 @@ class Camera:
         self.axes = np.stack((right, -np.cross(self.eye, right)), axis=1)
         projected = np.asarray(points) @ self.axes
         lo, hi = projected.min(0), projected.max(0)
-        self.scale = min(899 / max(hi[0] - lo[0], 0.1), 406 / max(hi[1] - lo[1], 0.1))
+        self.scale = min(884 / max(hi[0] - lo[0], 0.1), 450 / max(hi[1] - lo[1], 0.1))
         self.center = (lo + hi) / 2
 
     def __call__(self, points):
-        return ((np.asarray(points) @ self.axes) - self.center) * self.scale + [477, 281]
+        return ((np.asarray(points) @ self.axes) - self.center) * self.scale + [472, 280]
 
 
 def draw_drone(draw, camera, pos, action, velocity, phase):
@@ -93,7 +94,8 @@ def draw_drone(draw, camera, pos, action, velocity, phase):
     right = unit(np.cross(forward, up))
     forward = unit(np.cross(up, right))
     orientation = np.stack([forward, right, up])
-    size = 100 / camera.scale
+    symbol_scale = 0.36
+    size = 100 * symbol_scale / camera.scale
 
     def world(local):
         return pos + (np.asarray(local) @ orientation) * size
@@ -105,7 +107,7 @@ def draw_drone(draw, camera, pos, action, velocity, phase):
         draw.polygon(pts(screen(arr)), fill=color)
 
     def cord(arr, color, width=1):
-        line(draw, screen(arr), color, width)
+        line(draw, screen(arr), color, max(1, round(width * symbol_scale)))
 
     def ring(center, rx, ry, z=0.0, count=65):
         ang = np.linspace(0, 2 * np.pi, count)
@@ -157,7 +159,7 @@ def draw_drone(draw, camera, pos, action, velocity, phase):
         cord([[xx, -0.071, 0.091], [xx + 0.025, 0.064, 0.091]], (122, 143, 141), 2)
     for k, (x, y, z) in enumerate(hubs):
         hub = screen([x, y, z])
-        dot(draw, hub, 5, (45, 75, 81), (200, 217, 210), 2)
+        dot(draw, hub, 5 * symbol_scale, (45, 75, 81), (200, 217, 210), 1)
         for j in range(3):
             theta = phase * (1 if k in (0, 3) else -1) + j * 2 * np.pi / 3 + k * 0.92
             spin = np.array([[np.cos(theta), np.sin(theta)], [-np.sin(theta), np.cos(theta)]])
@@ -175,7 +177,7 @@ def draw_drone(draw, camera, pos, action, velocity, phase):
                 @ spin
             )
             poly(np.column_stack((blade + [x, y], np.full(len(blade), z + 0.028))), (160, 192, 196))
-        dot(draw, hub, 2.2, MINT if x > 0 else (235, 199, 147))
+        dot(draw, hub, 1.2, MINT if x > 0 else (235, 199, 147))
 
 
 def shaded_stage(w=958, h=566):
@@ -211,15 +213,18 @@ class Preview:
         points = np.vstack((corners, self.path, self.raw_path))
         options = [
             Camera(points, eye)
-            for eye in ((-0.8, -1, 0.70), (0.78, -1, 0.7), (-0.65, 1, 0.7), (0.65, 1, 0.70))
+            for eye in ((-0.85, 1, 0.44), (-0.60, 1, 0.44), (-0.40, 1, 0.44), (0.65, 1, 0.44))
         ]
 
         def view_score(cam):
             sample = cam(self.path[: self.N]) - cam(self.raw_path[: self.N])
-            # Favor a broad view of the paired paths and a clear divergence.
+            featured_plan = cam(self.safe["plans"][self.k]["centers"])
+            # Keep the featured wall crossing and prediction readable in the still frame.
             return (
                 np.percentile(np.linalg.norm(sample, axis=1), 80)
-                + 0.30 * np.ptp(cam(self.path), axis=0)[0]
+                + np.linalg.norm(sample[self.k])
+                + 0.55 * np.linalg.norm(featured_plan[-1] - featured_plan[0])
+                + 0.12 * np.ptp(cam(self.path), axis=0)[0]
             )
 
         self.camera = max(options, key=view_score)
@@ -280,6 +285,11 @@ class Preview:
         top = np.array(floor)
         top[:, 2] = hi[2]
         line(d, c(np.vstack((top, top[0]))), (127, 164, 169, 120), 1)
+        left = floor[np.argmin(c(floor)[:, 0])]
+        for altitude in np.linspace(lo[2], hi[2], 3):
+            px, py = c([left[0], left[1], altitude])
+            d.line((px - 4, py, px, py), fill=(179, 209, 210, 175))
+            text(d, px - 8, py, f"{altitude:g} m", 13, (168, 194, 195), anchor="rm")
         return img
 
     def make_template(self):
@@ -299,37 +309,48 @@ class Preview:
         return img
 
     def draw_predictions(self, d, k):
-        plan = self.safe["plans"][min(k, len(self.safe["plans"]) - 1)]
-        if not plan:
+        if k >= len(self.safe["plans"]) or not (plan := self.safe["plans"][k]):
             return
-        centers = np.array(plan["centers"])
-        radii = np.array(plan["radii"])
-        if radii.ndim != 1 or len(radii) != len(centers):
-            return
-        line(d, self.camera(centers), (169, 216, 239, 210), 2)
-        for i, (p, r) in enumerate(zip(centers, radii)):
-            if r <= 0:
-                continue
-            tangent = unit(centers[min(i + 1, len(centers) - 1)] - centers[max(0, i - 1)])
-            normal = unit(np.cross(tangent, [0, 0, 1] if abs(tangent[2]) < 0.8 else [1, 0, 0]))
-            side = unit(np.cross(tangent, normal))
-            theta = np.linspace(0, 2 * np.pi, 41)
-            line(
-                d,
-                self.camera(
-                    p + r * (np.outer(np.cos(theta), normal) + np.outer(np.sin(theta), side))
-                ),
-                (151, 224, 246, 170),
-                1,
-            )
-
-    def tube_detail(self, d, k):
-        plan = self.safe["plans"][min(k, len(self.safe["plans"]) - 1)]
-        if not plan:
-            return
-        centers, radii = np.array(plan["centers"]), np.array(plan["radii"])
+        centers, radii = np.asarray(plan["centers"]), np.asarray(plan["radii"])
         if len(centers) < 2 or np.max(radii) <= 0:
             return
+        angles = np.linspace(0, 2 * np.pi, 49)
+        normal = None
+        rings = []
+        for i, (center, radius) in enumerate(zip(centers, radii)):
+            chord = centers[min(i + 1, len(centers) - 1)] - centers[max(i - 1, 0)]
+            if np.linalg.norm(chord) > 1e-8:
+                tangent = unit(chord)
+            elif i == 0:
+                tangent = np.array([1.0, 0.0, 0.0])
+            # Transport the ring frame along the centerline to avoid twisting the rails.
+            if normal is None or abs(np.dot(tangent, normal)) > .99:
+                normal = unit(np.cross(tangent, np.eye(3)[np.argmin(np.abs(tangent))]))
+            else:
+                normal = unit(normal - tangent * np.dot(tangent, normal))
+            side = np.cross(tangent, normal)
+            circle = np.outer(np.cos(angles), normal) + np.outer(np.sin(angles), side)
+            rings.append(center + radius * TUBE_RADIUS_DISPLAY_SCALE * circle)
+        rings = np.asarray(rings)
+        projected = self.camera(rings)
+        for first, second in zip(projected[:-1], projected[1:]):
+            # A translucent strip connects the cross-sections' two projected silhouettes.
+            step = second[:-1].mean(axis=0) - first[:-1].mean(axis=0)
+            lateral = unit([-step[1], step[0]])
+            a, b = first @ lateral, second @ lateral
+            d.polygon(
+                pts([first[a.argmin()], second[b.argmin()], second[b.argmax()], first[a.argmax()]]),
+                fill=(77, 200, 233, 62),
+            )
+        for ring in projected[1:]:
+            line(d, ring, (144, 220, 239, 180), 1)
+        for j in (0, 12, 24, 36):
+            line(d, projected[:, j], (164, 232, 249, 190), 1)
+        line(d, projected[-1], (187, 242, 251, 238), 2)
+        line(d, self.camera(centers), (215, 248, 254, 235), 2)
+        self.tube_detail(d, centers, radii[-1], rings)
+
+    def tube_detail(self, d, centers, end_radius, rings):
         # Rotate the local viewing angle to keep the plan legible at any heading.
         heading = centers[-1] - centers[0]
         if np.linalg.norm(heading) < 1e-5:
@@ -340,16 +361,7 @@ class Preview:
         eye = unit(horizontal * 0.52 - np.cross([0, 0, 1], horizontal) + [0, 0, 0.70])
         right = unit(np.cross([0, 0, 1], eye))
         axes = np.stack((right, -np.cross(eye, right)), axis=1)
-        theta = np.linspace(0, 2 * np.pi, 49)
-        rings = []
-        for i, (p, r) in enumerate(zip(centers, radii)):
-            tangent = centers[min(i + 1, len(centers) - 1)] - centers[max(i - 1, 0)]
-            tangent = unit(tangent if np.linalg.norm(tangent) > 1e-6 else heading)
-            normal = unit(np.cross(tangent, [0, 0, 1] if abs(tangent[2]) < 0.85 else [0, 1, 0]))
-            vertical = np.cross(normal, tangent)
-            ring = p + r * (np.outer(np.cos(theta), normal) + np.outer(np.sin(theta), vertical))
-            rings.append(ring @ axes)
-        rings = np.asarray(rings)
+        rings = rings @ axes
         lo, hi = rings.min((0, 1)), rings.max((0, 1))
         scale = min(176 / max(hi[0] - lo[0], 1e-5), 62 / max(hi[1] - lo[1], 1e-5))
         rings = (rings - (lo + hi) / 2) * scale + [826, 112]
@@ -360,7 +372,7 @@ class Preview:
             outline=(100, 145, 150, 125),
             width=1,
         )
-        text(d, 729, 64, "PREDICTION TUBE", 14, (183, 217, 219), True)
+        text(d, 729, 64, f"TUBE RADIUS   ×{TUBE_RADIUS_DISPLAY_SCALE}", 14, (183, 217, 219), True)
         for i in range(1, len(rings)):
             first, second = rings[i - 1], rings[i]
             for a in range(0, 48, 4):
@@ -371,7 +383,7 @@ class Preview:
             line(d, second, (153, 225, 236, 210), 1)
         for j in (0, 12, 24, 36):
             line(d, rings[:, j], (183, 229, 238, 135), 1)
-        text(d, 729, 148, f"Final radius   {radii[-1]:.2f} m", 15, (196, 224, 223))
+        text(d, 729, 148, f"True final radius   {end_radius:.2f} m", 15, (196, 224, 223))
 
     def stage(self, k):
         im = self.backdrop.copy()
@@ -394,7 +406,6 @@ class Preview:
         a = np.asarray(self.safe["actions"][min(k, self.N - 1)])
         v = np.asarray(self.safe["states"][k])[3:6]
         draw_drone(d, cam, pos, a, v, k * 0.29)
-        self.tube_detail(d, k)
         text(d, 25, 21, "3D FLIGHT REPLAY", 16, (204, 234, 221), True)
         text(
             d,
@@ -484,7 +495,7 @@ class Preview:
             d,
             43,
             785,
-            "Recorded positions in metres. Drone glyph enlarged for visibility.",
+            f"Positions in metres. Tube radii drawn ×{TUBE_RADIUS_DISPLAY_SCALE}. The inset reports the true radius.",
             15,
             MUTED,
         )
