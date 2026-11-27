@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b141b">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore how a contraction metric bounds disturbed trajectories in a three-dimensional tracking corridor. An interactive demonstration for IEEE CDC 2026.">
+  <title>Inside the contraction tube · CDC 2026</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data/experiment.js"></script>
+  <script defer src="./viewer.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="identity" href="#top" aria-label="Contraction tubes, return to top">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 20.5 16.3 7.8m-2.2 18.3 11-12.9" stroke="#72e2cf" stroke-width="1.2"/>
+          <g transform="rotate(-37 16 16)" stroke="#72e2cf" stroke-width="1.25"><ellipse cx="10" cy="18" rx="5" ry="8"/><ellipse cx="15.8" cy="15.5" rx="5" ry="8"/><ellipse cx="22" cy="13" rx="5" ry="8"/></g>
+        </svg>
+        <span>Contraction tubes</span>
+      </a>
+      <nav aria-label="Project links">
+        <span class="conference">IEEE CDC 2026</span><span class="nav-rule"></span>
+        <a id="repo-link" href="https://github.com/JinnoNian/cdc26-tube-demo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="./index.html">Flight replay <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="overline"><span class="teal-line"></span>Interactive research figure</p>
+      <h1 id="page-title">Inside the contraction tube<span>.</span></h1>
+      <p>Explore how far a disturbed trajectory can move from its nominal path as it travels through a curved corridor.</p>
+    </section>
+
+    <section class="workbench" aria-label="Interactive tube experiment">
+      <div class="workspace">
+        <div id="scene-wrap" class="scene-wrap">
+          <div class="scene-bar">
+            <h2><span class="indicator"></span>3D workspace</h2>
+            <div class="scene-tools">
+              <button type="button" class="icon-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg></button>
+              <button type="button" class="icon-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 20 20"><path d="M5 10h10m-5-5v10"/></svg></button>
+              <button type="button" class="icon-btn" id="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 20 20"><path d="M4.4 7.2A6 6 0 1 1 4.8 14M4.2 3.8v3.9h3.9"/></svg></button>
+              <button type="button" class="icon-btn" id="expand" aria-label="Expand figure" title="Expand figure"><svg viewBox="0 0 20 20"><path d="M3.8 7.8v-4h4m4.4 0h4v4m0 4.4v4h-4m-4.4 0h-4v-4"/></svg></button>
+            </div>
+          </div>
+          <canvas id="scene" tabindex="0" aria-label="Three-dimensional tracking tube. Drag or use arrow keys to rotate. Use the zoom buttons to change the scale.">The figure needs a browser with Canvas support.</canvas>
+          <div class="scene-foot"><span class="drag-note"><svg viewBox="0 0 18 18"><ellipse cx="9" cy="9" rx="7" ry="3.5" transform="rotate(-28 9 9)"/><circle cx="9" cy="9" r="1"/></svg>Drag to orbit</span><span class="view-note">Station <i>x</i> · Transverse plane <i>y, z</i></span></div>
+        </div>
+
+        <div id="timeline" class="timeline">
+          <button type="button" id="play" class="play" aria-label="Play prediction" title="Play prediction">
+            <svg id="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z" fill="currentColor"/></svg>
+            <svg id="pause-icon" hidden viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zm5 0h3v12h-3z" fill="currentColor"/></svg>
+          </button>
+          <div class="range-wrap">
+            <div class="range-heading"><label for="step">Prediction step</label><output id="step-number" for="step">—</output></div>
+            <input id="step" type="range" min="0" max="1" value="0" step="1">
+          </div>
+        </div>
+        <fieldset class="layers">
+          <legend>Visible layers</legend>
+          <label class="layer"><input type="checkbox" data-layer="shell" checked><span class="swatch cyan"></span>Tube</label>
+          <label class="layer"><input type="checkbox" data-layer="nominal" checked><span class="swatch gold"></span>Nominal</label>
+          <label class="layer"><input type="checkbox" data-layer="rollouts" checked><span class="swatch purple"></span>Rollouts</label>
+          <label class="layer"><input type="checkbox" data-layer="gates" checked><span class="swatch gray"></span>Gates</label>
+          <label class="layer" id="requested-layer" hidden><input type="checkbox" data-layer="request"><span class="swatch rose"></span>Requested</label>
+        </fieldset>
+      </div>
+
+      <aside class="inspector" aria-labelledby="section-title">
+        <div class="inspector-top"><h2 id="section-title">Selected section</h2><span id="section-k" class="step-tag">k = —</span></div>
+        <div class="radius-readout"><strong id="radius">—</strong><span>metric radius</span></div>
+        <dl class="metric-table">
+          <div><dt>Largest sampled error</dt><dd id="observed">—</dd></div>
+          <div><dt>Tightened wall clearance</dt><dd id="wall">—</dd></div>
+          <div><dt>Asymptotic radius <i>ε</i><sub>∞</sub></dt><dd id="limit">—</dd></div>
+        </dl>
+
+        <div class="chart-heading"><h2>Error propagation</h2></div>
+        <div class="chart-switch" role="group" aria-label="Error plot">
+          <button id="metric-mode" type="button" aria-pressed="true">Metric bound</button>
+          <button id="compare-mode" type="button" aria-pressed="false">Same feedback</button>
+        </div>
+        <canvas id="chart" role="img" aria-label="Tracking error across the prediction horizon"></canvas>
+        <ul id="chart-key" class="chart-key"><li><span class="swatch cyan"></span>Certified radius</li><li><span class="swatch purple"></span>Largest sampled error</li></ul>
+        <p id="chart-note">Both curves use the contraction metric. The vertical line marks the selected step.</p>
+      </aside>
+    </section>
+    <p id="error" hidden role="alert"></p>
+    <noscript><p>This interactive figure uses JavaScript. Enable it to rotate the scene and inspect the radius.</p></noscript>
+
+    <section id="method" class="method">
+      <div>
+        <p class="overline"><span class="teal-line"></span>How to read the figure</p>
+        <h2>One radius at each step.</h2>
+        <div class="equation" aria-label="epsilon sub k plus one equals rho times epsilon sub k plus w bar"><i>ε</i><sub>k+1</sub> <span>=</span> <i>ρ ε</i><sub>k</sub> <span>+</span> <i>w̄</i><sub>M</sub></div>
+      </div>
+      <div class="method-body">
+        <p>The gold line is the nominal plan. Each teal ellipse encloses all transverse errors permitted by the model at one discrete prediction step. The surface between ellipses helps you see their shape. Purple trajectories show individual disturbance realizations.</p>
+        <p>The ancillary feedback contracts the previous error by a factor <i>ρ</i>. The next disturbance adds at most <i>w̄</i><sub>M</sub> in the same metric. Repeating this update yields the limiting radius <i>ε</i><sub>∞</sub> = <i>w̄</i><sub>M</sub> / (1 − <i>ρ</i>).</p>
+        <p id="filter-description"></p>
+        <button type="button" id="inspect-gate" class="inspect-gate">Show the requested maneuver <span aria-hidden="true">↗</span></button>
+        <p class="attribution">This illustrative corridor adapts the method from <cite>Contraction-Tightened Tube-Free Robust Predictive Safety Filter</cite> by Jiaxun Sun and Hengyu Xue, IEEE CDC 2026. The paper evaluates an inverted pendulum.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

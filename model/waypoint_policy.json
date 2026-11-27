@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "algorithm": "Augmented Random Search (antithetic episodic policy search)",
+  "observation": [
+    "goal - position [m]",
+    "goal_velocity - velocity [m/s]",
+    "goal_acceleration [m/s^2]"
+  ],
+  "weights": [
+    [
+      4.088083191512,
+      4.157864493123,
+      4.135437779589
+    ],
+    [
+      3.204788158974,
+      3.242366646227,
+      3.228222738457
+    ],
+    [
+      1.003990538751,
+      1.0153444288,
+      1.044422318619
+    ]
+  ],
+  "action": "3D acceleration [m/s^2], clipped componentwise",
+  "action_limit": 3.0,
+  "outer_loop": {
+    "dt_s": 0.2,
+    "velocity_retention": 0.96,
+    "position_action_coefficient": 0.020000000000000004,
+    "velocity_action_coefficient": 0.2
+  },
+  "training": {
+    "seed": 1977,
+    "validation_seed": 1597,
+    "iterations": 72,
+    "directions": 16,
+    "top_directions": 8,
+    "episodes_per_candidate": 32,
+    "steps_per_episode": 50,
+    "exploration_scale": 0.12,
+    "best_validation_iteration": 59,
+    "feedback": "undiscounted return from unconstrained tracking episodes"
+  },
+  "held_out": {
+    "seed": 7131,
+    "episodes": 128,
+    "zero_policy_mean_return": -908.219294,
+    "trained_policy_mean_return": -48.013765,
+    "zero_policy_position_rmse_m": 4.249872,
+    "trained_policy_position_rmse_m": 0.886548
+  }
+}

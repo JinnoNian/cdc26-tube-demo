@@ -1,51 +1,95 @@
-# Inside the contraction tube
+# A predictive safety filter for a 3D RL quadrotor
 
-**[Open the interactive 3D demo →](https://jinnonian.github.io/cdc26-tube-demo/)**
+**[Fly through the experiment in your browser →](https://jinnonian.github.io/cdc26-tube-demo/)**
 
-How far can a disturbed trajectory stray from its planned path and still clear every gate? Drag to orbit the corridor, turn on **Requested**, and scrub to **step 26**. At this station the certified error ellipse just touches a wall. The filter reduces the requested lateral excursion from **2.360** to **0.498**, the largest feasible amplitude in this family of plans.
+[Download the flash-talk QR code](media/github-qr.png). It opens this repository, so future demo updates use the same code.
 
-[![A teal tube follows a curved gold trajectory through octagonal gates. Purple sample trajectories lie inside each certified section.](media/tube-preview.png)](https://jinnonian.github.io/cdc26-tube-demo/)
+A learned waypoint policy asks a quadrotor to fly near the boundaries of its airspace. At each control update, a predictive safety filter checks whether it can accept that acceleration and still retain a feasible backup plan under bounded gusts. Switch filters to see how the same trained policy behaves with the same initial state, reference and wind.
 
-[Watch the animated preview](media/tube-flight.gif) · [Inspect the Python model](scripts/generate_demo.py) · [Download the numerical data](docs/data/experiment.json)
+[![Recorded three-dimensional flight trajectories and quadrotor](media/flight-preview.gif)](https://jinnonian.github.io/cdc26-tube-demo/)
 
-This companion demo illustrates *Contraction-Tightened Tube-Free Robust Predictive Safety Filter* by **Jiaxun Sun and Hengyu Xue**, IEEE CDC 2026. The paper evaluates an inverted pendulum. This repository applies its scalar error recursion and constraint tightening to a new spatial tracking example.
+The browser opens on a simulated four-rotor aircraft with attitude and motor dynamics. Choose the contraction filter, move the timeline to the first turn and inspect the predicted tube. Then switch to either Lipschitz filter at the same instant to see where its pilot ends up. The preview above shows the corresponding six-state prediction-model experiment. [High-resolution still](media/flight-preview.png).
 
-## What each ring certifies
+This is the companion to **Contraction-Tightened Tube-Free Robust Predictive Safety Filter**, Jiaxun Sun and Hengyu Xue, IEEE CDC 2026. The paper reports inverted-pendulum experiments. All drone results below come from this separate simulation. [Explore the original contraction-tube figure](https://jinnonian.github.io/cdc26-tube-demo/tube.html).
 
-The first coordinate marks prescribed progress along the route. The two transverse coordinates $r_k$ follow the discrete-time model $r_{k+1}=A r_k+u_k+w_k$ relative to the route center. With nominal position $\hat r_k$ and input $\hat u_k$, the applied input is $u_k=\hat u_k+K(r_k-\hat r_k)$.
+## What the pilot learned
 
-The example starts on the nominal path. At every step the disturbance can point in any direction within $\lVert w_k\rVert_M\leq 0.083$, with $\lVert v\rVert_M=\sqrt{v^\top Mv}$. The supplied gain and metric give $\lVert A+K\rVert_M=0.90$. Together these yield
+The outer-loop policy observes three position errors, three velocity errors and the reference acceleration. It outputs bounded acceleration commands in world-frame x, y and z. Augmented Random Search fits nine coefficients using episodic tracking returns from a six-state flight model. The reward penalizes tracking error, velocity error and effort. It supplies no geofence penalty. Every comparison loads the same frozen checkpoint and evaluates it at each vehicle's own measured state.
+
+On 128 held-out **policy-training evaluation** episodes, the 3D position RMSE dropped from 4.250 m for the initial zero policy to 0.887 m for the learned policy. The filter benchmark uses separate scenarios. [Policy and training loop](scripts/train_flight_policy.py) · [Weights and evaluation seeds](model/waypoint_policy.json).
+
+## How the filters differ
+
+| Method | What bounds the deviation from a backup plan? |
+| --- | --- |
+| Unfiltered RL | Executes the learned acceleration directly. |
+| Contraction PSF | The ancillary feedback yields a contraction in a weighted norm. Each state and input inequality receives a scalar tightening. |
+| Same-feedback Lipschitz PSF | Uses the same ancillary gain and the Euclidean induced norm to propagate a scalar radius. |
+| Open-loop Lipschitz PSF | Uses feedforward backup actions and an open-loop Lipschitz bound in the weighted norm. |
+| Exact-support tube MPC | Uses the known linear error dynamics and the disturbance set to calculate the directional support in each constraint normal. This is a strong reference for the linear plant. |
+
+For the contraction filter, if $e_{k+1}=(A+BK)e_k+w_k$, $\|A+BK\|_M=\rho<1$ and $\|w_k\|_M\leq\bar w_M$, re-planning from the measurement gives
 
 $$
-\lVert r_k-\hat r_k\rVert_M\leq \epsilon_k,\qquad
-\epsilon_0=0,\qquad
-\epsilon_{k+1}=0.90\,\epsilon_k+0.083,\qquad
-\epsilon_\infty=0.830.
+\epsilon_0=0,\qquad \epsilon_{i+1}=\rho\epsilon_i+\bar w_M,\qquad \epsilon_i\leq\frac{\bar w_M}{1-\rho}.
 $$
 
-Each teal ring bounds the resulting error at one of the 49 stations. The connecting surface interpolates the display. The guarantee applies at the discrete stations and covers every allowed disturbance sequence. The purple paths illustrate 12 such sequences.
+For a state face $a^\top x\leq b$, the nominal constraint becomes $a^\top\hat x\leq b-\epsilon_i\sqrt{a^\top M^{-1}a}$. An input face uses the same support formula with $K^\top a$. A robust certificate requires an admissible backup all the way to a terminal set. A fresh certificate, a stored backup step, and a physical wall violation are different events.
 
-For each corridor face, the filter subtracts the ellipse's support in the wall-normal direction from the available clearance. It applies the corresponding input tightening for $K(r_k-\hat r_k)$, intersects the resulting scalar inequalities, and projects the requested amplitude onto that interval. At the final station the route holds still, and the feedback $u=K r$ preserves a terminal metric ball. The renderer draws the ellipses afterwards. The filter itself only propagates their scalar radius.
+## Three-dimensional flight results
 
-Select **Same feedback** to see what happens when only the error estimate changes. The Euclidean one-step gain is 1.116 for this same closed-loop matrix. At step 48 its iterated bound reaches 197.34, while the contraction ellipse has a physical semi-major radius of 1.19. These two numbers use the same spatial units.
+Each paired trial uses the same trained policy, waypoint schedule, initial condition and gust sequence for every method. Two of the six requested waypoints lie beyond the geofence. This makes the trade-off visible. A low tracking error can go hand in hand with a wall crossing. Each 16 s flight has 80 control updates. The error below is the root mean squared Euclidean distance to the moving 3D reference.
 
-## Run and reproduce
+### Four-rotor rigid body
 
-Open `docs/index.html` directly in a browser. The figure and its data are bundled and work offline. To serve it locally, run the following from the repository root and open [localhost:8000](http://localhost:8000/).
+The simulator integrates translation, orientation, angular velocity and four rotor thrusts at 10 ms intervals. The outer-loop filter receives position and velocity every 0.2 s. All four filters get the same engineering margins for the inner-loop lag (0.532 m per geofence face, 0.492 m/s per velocity component and 0.180 m/s² per input component). We also run the aircraft on identical launches and wind with these margins removed. The two physical settings share the same actuator command limits.
+
+At a prediction horizon of 12 steps (2.4 s), eight held-out flights yielded:
+
+| Method | Flights crossing geofence | Fresh model plans / 640 updates | Tracking RMSE |
+| --- | ---: | ---: | ---: |
+| Unfiltered RL | 8 / 8 | — | 0.434 m |
+| **Contraction PSF** | **0 / 8** | **502** | **0.885 m** |
+| Same-feedback Lipschitz PSF | 0 / 8 | 0 | 5.442 m |
+| Open-loop Lipschitz PSF | 0 / 8 | 0 | 5.442 m |
+| Exact-support tube MPC | 0 / 8 | 501 | 0.890 m |
+
+Both Lipschitz filters invoked their initialized hover backup throughout. The contraction filter tracked the route, using its stored plan on the remaining 138 updates. Its smallest observed clearance to the physical geofence was 4.9 cm. Geofence and per-axis speed checks use all 10 ms integration samples; the reported geofence applies to the vehicle center.
+
+These are **empirical rigid-body results**. With the shared margins the measured one-step deviation from the six-state predictor still exceeded its wind-only bound on 572 of the contraction filter's 640 updates. Removing the margins led this filter to cross the geofence in all eight matched flights, with a worst penetration of 0.452 m. The nonlinear replay shows the forecast from the translational model. The theorem covers the six-state model under its stated disturbance bound. [Simulator and matched comparisons](scripts/rigidbody_validation.py).
+
+### Six-state prediction model
+
+In 24 independent paired flights at the same 12-step horizon, the contraction filter found **1,920 / 1,920 fresh certificates**, accepted 72.5% of the RL commands unchanged, and respected every constraint (tracking RMSE **0.353 m**). Both Lipschitz filters maintained a certified terminal hover (0 fresh certificates, **5.531 m**). Exact-support tube MPC also obtained 1,920 fresh certificates (**0.342 m**). Its intermediate constraints use exact directional supports; all four MPC methods share a sufficient terminal test. Unfiltered RL crossed the geofence in 24 / 24 flights.
+
+Shortening the horizon to **9 steps** let all four filters obtain fresh certificates on every update. Tracking RMSE was 0.365 m for contraction, 0.359 m for open-loop Lipschitz, 0.388 m for same-feedback Lipschitz, and 0.357 m for exact-support MPC. The advantage over scalar Lipschitz tightening depends on the prediction horizon.
+
+The interactive horizon sweep separately checks **144 fixed states** shared by all methods. At 12 steps, contraction admits a feasible plan at 118 states, both Lipschitz methods at 0, and exact support at 119. This count describes a common set of control problems; each closed-loop trajectory above visits its own states. [Experiment, tightening rules and QP](scripts/flight_experiment.py).
+
+## Run locally
+
+Open `docs/index.html` for offline playback of the recorded flights, or serve that directory locally.
 
 ```sh
 python3 -m http.server 8000 --directory docs
 ```
 
-To rebuild the data and artwork, use Python 3.9 or newer.
+Open [localhost:8000](http://localhost:8000/). To regenerate the experiment and run the numerical checks:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/generate_demo.py
-python -m unittest discover -s tests
-python scripts/render_preview.py
+python scripts/train_flight_policy.py
+python scripts/flight_experiment.py
+python scripts/rigidbody_validation.py
+python scripts/render_flight_preview.py --gif
+python -m unittest discover -s tests -v
 ```
 
-The generator fixes the random seed at 2026 and checks contraction, tightened wall and input constraints, and terminal margins before exporting. The tests reconstruct the section geometry and simulated disturbances from the exported data and confirm that the web viewer loads those same numerical values.
+The browser replays the numerical outputs exported by Python. To reproduce the original tube illustration, run `python scripts/generate_demo.py` and `python scripts/render_preview.py`.
+
+## References
+
+- Mania, Guy and Recht, 2018. The learned actor uses a compact implementation of episodic Augmented Random Search. [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2018/hash/7634ea65a4e6d9041cfd3f7de18e334a-Abstract.html).
+- For related open-source quadrotor learning environments, see [Safe-Control-Gym](https://github.com/learnsyslab/safe-control-gym) and [gym-pybullet-drones](https://github.com/learnsyslab/gym-pybullet-drones). This repository ships its own simulation and trained policy.
