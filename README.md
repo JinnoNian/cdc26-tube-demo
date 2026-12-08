@@ -2,6 +2,8 @@
 
 **[Fly through the experiment in your browser →](https://jinnonian.github.io/cdc26-tube-demo/)**
 
+**Paper:** [arXiv:2612.08450](https://arxiv.org/abs/2612.08450)
+
 [Download the flash-talk QR code](media/github-qr.png). It opens this repository, so future demo updates use the same code.
 
 A learned waypoint policy asks a quadrotor to fly near the boundaries of its airspace. At each control update, a predictive safety filter checks whether it can accept that acceleration and still retain a feasible backup plan under bounded gusts. Switch filters to see how the same trained policy behaves with the same initial state, reference and wind.
@@ -10,7 +12,7 @@ A learned waypoint policy asks a quadrotor to fly near the boundaries of its air
 
 The browser opens on a simulated four-rotor aircraft with attitude and motor dynamics. The ground grid extends past the geofence so you can see where a trajectory crosses the wall. The blue tube starts at **4× display radius**. Choose **1× radius** to compare its physical width with the geofence, or **Inspect tube** to read the model radius in metres. Switch to either Lipschitz filter at the same instant to compare the flight paths. The preview above shows the corresponding six-state prediction-model experiment. [High-resolution still](media/flight-preview.png).
 
-This is the companion to **Contraction-Tightened Tube-Free Robust Predictive Safety Filter**, Jiaxun Sun and Hengyu Xue, IEEE CDC 2026. The paper reports inverted-pendulum experiments. All drone results below come from this separate simulation. [Explore the original contraction-tube figure](https://jinnonian.github.io/cdc26-tube-demo/tube.html).
+This is the companion to **Contraction-Tightened Tube-Free Robust Predictive Safety Filter**, Jiaxun Sun and Hengyu Xue, IEEE CDC 2026 ([arXiv:2612.08450](https://arxiv.org/abs/2612.08450)). The CDC paper reports inverted-pendulum experiments. All drone results below come from this separate simulation. [Explore the original contraction-tube figure](https://jinnonian.github.io/cdc26-tube-demo/tube.html).
 
 ## What the pilot learned
 

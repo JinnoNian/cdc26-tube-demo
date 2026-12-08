@@ -5,7 +5,7 @@ button,a,input{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;
 button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible,.layer:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:3px}
 .mast{border-bottom:1px solid #293840}.mast-inner,main{width:min(1472px,100%);margin:auto;padding-inline:clamp(18px,4.6vw,80px)}.mast-inner{height:66px;display:flex;align-items:center;justify-content:space-between}
 .identity{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:650;letter-spacing:-.025em}.identity svg{overflow:visible}
-nav{display:flex;align-items:center;gap:21px;color:#b5c5ca;font-size:12px;font-weight:550}nav a:hover{color:var(--mint)}nav a span{color:#7b939e;margin-left:3px}
+nav{display:flex;align-items:center;gap:21px;color:#b5c5ca;font-size:12px;font-weight:550}nav a{white-space:nowrap}nav a:hover{color:var(--mint)}nav a span{color:#7b939e;margin-left:3px}
 .conference,.overline,.view-note,.drag-note,.step-tag{font-family:var(--mono)}.conference{font-size:11px;letter-spacing:.06em}.nav-rule{height:14px;width:1px;background:var(--line)}
 .intro{padding:clamp(27px,4vw,60px) 0 28px}.overline{margin:0;display:flex;align-items:center;gap:9px;color:var(--mint);font-size:10px;font-weight:550;text-transform:uppercase;letter-spacing:.13em}.teal-line{height:1px;width:22px;background:var(--mint)}
 h1,h2,p{margin:0}h1{margin:9px 0 7px;font-size:clamp(38px,4.8vw,72px);line-height:1.08;letter-spacing:-.063em;font-weight:530}h1>span{color:var(--mint)}
