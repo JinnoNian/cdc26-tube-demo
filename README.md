@@ -4,6 +4,8 @@
 
 **Paper:** [arXiv:2612.08450](https://arxiv.org/abs/2612.08450)
 
+**Experiment code:** [`paper/`](paper/) has the code and data behind the paper's results.
+
 [Download the flash-talk QR code](media/github-qr.png). It opens this repository, so future demo updates use the same code.
 
 A learned waypoint policy asks a quadrotor to fly near the boundaries of its airspace. At each control update, a predictive safety filter checks whether it can accept that acceleration and still retain a feasible backup plan under bounded gusts. Switch filters to see how the same trained policy behaves with the same initial state, reference and wind.
@@ -12,7 +14,7 @@ A learned waypoint policy asks a quadrotor to fly near the boundaries of its air
 
 The browser opens on a simulated four-rotor aircraft with attitude and motor dynamics. The ground grid extends past the geofence so you can see where a trajectory crosses the wall. The blue tube starts at **4× display radius**. Choose **1× radius** to compare its physical width with the geofence, or **Inspect tube** to read the model radius in metres. Switch to either Lipschitz filter at the same instant to compare the flight paths. The preview above shows the corresponding six-state prediction-model experiment. [High-resolution still](media/flight-preview.png).
 
-This is the companion to **Contraction-Tightened Tube-Free Robust Predictive Safety Filter**, Jiaxun Sun and Hengyu Xue, IEEE CDC 2026 ([arXiv:2612.08450](https://arxiv.org/abs/2612.08450)). The CDC paper reports inverted-pendulum experiments. All drone results below come from this separate simulation. [Explore the original contraction-tube figure](https://jinnonian.github.io/cdc26-tube-demo/tube.html).
+This is the companion to **Contraction-Tightened Tube-Free Robust Predictive Safety Filter**, Jiaxun Sun and Hengyu Xue, IEEE CDC 2026 ([arXiv:2612.08450](https://arxiv.org/abs/2612.08450)). The CDC paper reports inverted-pendulum experiments, and their code is in [`paper/`](paper/). All drone results below come from this separate simulation. [Explore the original contraction-tube figure](https://jinnonian.github.io/cdc26-tube-demo/tube.html).
 
 ## What the pilot learned
 
@@ -90,6 +92,20 @@ python -m unittest discover -s tests -v
 ```
 
 The browser replays the numerical outputs exported by Python. To reproduce the original tube illustration, run `python scripts/generate_demo.py` and `python scripts/render_preview.py`.
+
+## Experiment code for the paper
+
+[`paper/`](paper/) holds the code and the archived results behind the numbers, tables and figures of the paper and its extended version on arXiv: the inverted-pendulum experiments, the residual diagnostics of the flight study in the extended version, and the exact-arithmetic checks of the propositions.
+
+```sh
+python3 paper/verify.py
+python3 -m pip install -r paper/requirements.txt
+python3 paper/reproduce.py --out /tmp/cdc26-replay
+```
+
+The first command checks the archived files and the paper's headline numbers with the Python standard library alone. The last one recomputes the experiments and figures in a new directory and compares them with the archive byte for byte. On the recorded platform (macOS on ARM64) it takes under a minute. It also needs a C++17 compiler and Poppler. [`paper/README.md`](paper/README.md) maps each figure and table to its script and data, and says what to expect on other platforms.
+
+The checks in `paper/` compare `scripts/flight_experiment.py`, `scripts/rigidbody_validation.py`, `scripts/train_flight_policy.py` and `model/waypoint_policy.json` with the hashes recorded with the archived flights. If these files change, for example after retraining the policy on another platform, those checks fail until the files match again.
 
 ## References
 

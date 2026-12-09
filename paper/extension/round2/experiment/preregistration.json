@@ -1,0 +1,218 @@
+{
+  "study": "R2 confirmatory factorial; once generated, no design updates or repeated selection on the official data.",
+  "frozen_utc": "2026-12-01T02:05:53.513454+00:00",
+  "state_count": 2000,
+  "state_seed": 861021,
+  "state_law": "Original truncated radial elliptical annulus q~U(.1,.95), phi~U(0,2pi).",
+  "episodes": 100,
+  "seeds": [
+    862000,
+    862001,
+    862002,
+    862003,
+    862004,
+    862005,
+    862006,
+    862007,
+    862008,
+    862009,
+    862010,
+    862011,
+    862012,
+    862013,
+    862014,
+    862015,
+    862016,
+    862017,
+    862018,
+    862019,
+    862020,
+    862021,
+    862022,
+    862023,
+    862024,
+    862025,
+    862026,
+    862027,
+    862028,
+    862029,
+    862030,
+    862031,
+    862032,
+    862033,
+    862034,
+    862035,
+    862036,
+    862037,
+    862038,
+    862039,
+    862040,
+    862041,
+    862042,
+    862043,
+    862044,
+    862045,
+    862046,
+    862047,
+    862048,
+    862049,
+    862050,
+    862051,
+    862052,
+    862053,
+    862054,
+    862055,
+    862056,
+    862057,
+    862058,
+    862059,
+    862060,
+    862061,
+    862062,
+    862063,
+    862064,
+    862065,
+    862066,
+    862067,
+    862068,
+    862069,
+    862070,
+    862071,
+    862072,
+    862073,
+    862074,
+    862075,
+    862076,
+    862077,
+    862078,
+    862079,
+    862080,
+    862081,
+    862082,
+    862083,
+    862084,
+    862085,
+    862086,
+    862087,
+    862088,
+    862089,
+    862090,
+    862091,
+    862092,
+    862093,
+    862094,
+    862095,
+    862096,
+    862097,
+    862098,
+    862099
+  ],
+  "nonoverlap": "R1 original static 7, fit 71239, holdout 94127. R1 closed seeds 1000..1049,3000..3099,24000..24049. All R2 random seeds are disjoint.",
+  "episode_law": "Original q~U(.2,.6), phase uniform; velocity perturbations U[-.01,.01], independent standard normal proposal noise, all shared across cells. Full 150 steps or no-init/loss.",
+  "horizons": [
+    2,
+    4,
+    6,
+    10
+  ],
+  "length": 150,
+  "main": [
+    "S0T0",
+    "S0T1",
+    "S1T0",
+    "S1T1",
+    "S2T0",
+    "S2T1"
+  ],
+  "frozen_same_terminal_controls": [
+    "AT1",
+    "IT1",
+    "XT1"
+  ],
+  "primary_contrasts": [
+    [
+      "S0T1",
+      "S0T0"
+    ],
+    [
+      "S1T1",
+      "S0T1"
+    ],
+    [
+      "S2T1",
+      "S1T1"
+    ]
+  ],
+  "all_reported_contrasts": [
+    [
+      "S0T1",
+      "S0T0"
+    ],
+    [
+      "S1T1",
+      "S0T1"
+    ],
+    [
+      "S2T1",
+      "S1T1"
+    ],
+    [
+      "S2T0",
+      "S1T0"
+    ],
+    [
+      "S1T0",
+      "S0T0"
+    ],
+    [
+      "S1T1",
+      "S1T0"
+    ],
+    [
+      "S2T1",
+      "S2T0"
+    ],
+    [
+      "IT1",
+      "AT1"
+    ],
+    [
+      "XT1",
+      "IT1"
+    ],
+    [
+      "S1T1",
+      "XT1"
+    ],
+    [
+      "S2T1",
+      "AT1"
+    ]
+  ],
+  "registered_statistics": "Physical-width estimator 20*n/1001 incl failed static starts; also trapezoid and exact counts. For each pair, mean of episode mean absolute applied-minus-desired on common initialized, complete runs. Count all initial failures, aborts and losses. Report complete and initialized separately. No zero imputation. Contrast=new minus old. Percentile paired bootstrap 20000 full-episode resamples, seed 863001 plus deterministic comparison/horizon index. Marginal 95% intervals, no multiplicity correction.",
+  "decisions": "Keep new vertex test as an exact specialization for the relaxed set. Claim positive action evidence only on literal strict mask gains. For a given horizon claim resolved lower average intervention only when its registered paired 95% interval is strictly negative. Retain sign reversals/nulls and all initial losses. No tuning or resampling after looking at formal outcomes.",
+  "integrity_gate": "Before running: all R1 masks in regression pass. Save any S0Tj\u2284S1Tj, S1Tj\u2284S2Tj, or SiT0\u2284SiT1 label with state/action/identifiers; pause confirmatory interpretation if any. Floating tolerance 1e-9 old units, 1e-11 inherited S1/S2 physical-row inflation.",
+  "search": "Grid of original 1,001 points; fixed historical nominal generator including switch to K and clipping on original infinite-terminal design. Static exhaustively tests all; closed-loop nearest-first search returns identical global nearest grid point, tie to smaller index.",
+  "interruption": "Natural main batch has no artificial dropout. Separate diagnostic S2T1 N=10 first seed 862000; omit fresh solves at t=10..23 inclusive. If initialization fails retain raw record, additionally origin same exogenous signals. Age is t minus birth of last accepted fresh plan; age zero on replacement. Physical terminal Kx once inherited tail expires.",
+  "timing": "Offline table rebuild after loading frozen physical model/design, record file-load & verified-rational reference construction separately from numerical geometry. Interleaved single-query native full-grid and nearest actions plus witness, and full per-step timing, measured on common pre-generated states, excluding compiler/disk; median/p95 and raw times.",
+  "frozen_sha256": {
+    "mechanics.py": "2b5e7514a914d75f9ed3dd2221b4d90ef8e2eb1b35576a866dabbf41950f5a9c",
+    "kernel.cpp": "7b13cbc6e023c772f803172dd919dd1fe473228f84dbae45672b65193517a633",
+    "regression.py": "655a1fd5389db32c2d765a552c228da68396d70d3e6f513e70f76132fb654abe",
+    "formal.py": "3c5807306210af549c36fec0c79f623630f904f46e251f4fe6a395ed84345a79",
+    "historical_regression.json": "0a6ff65ef4452327f2508c81d7114949e1c98e7ffb32a19742301ddd8c8b898c"
+  },
+  "R1_sha256": {
+    "pendulum/data/design.json": "a5265f102de7308fc26720f9e0535e3bdabc2d784b4e9e9fa0a63c8e2a5c7389",
+    "pendulum/control_data/fit.json": "11a416476951e6eea05d39692d134404be8dc2070accf9a64275c27b8f028663",
+    "theory/hexagon.py": "aaab56a26911fad62d334855e6a069dacee64bea920d3164d130ec71778a916b",
+    "theory/check_pendulum_bank.py": "addc1b5d9e1887b481781cb00a1549fdc04e7ec1e736b63803195de5477085a3",
+    "pendulum/compare.py": "90f40e340ade97366e761389d4df3aa58364156c5891a95b65e6f5b334bfaec0"
+  },
+  "original_sha256": {
+    "psf.py": "c942ec5f9136c32f3a09ed4a4d6fa19c9c54b5af9cf6c2ba0944e1c2c580f700",
+    "constants.json": "3678e2cb74299e4b382eafa2367e92467515daacb679136f82ca2440e6189ee2",
+    "availability.py": "6303f9e9303ffeafe1fc6bab3a1771ba15cf9f6d6a6f364652175a67af57ab43"
+  },
+  "historical_gate": 48048000
+}

@@ -1,0 +1,10 @@
+outer 9 rl fresh None RMSE 0.1132
+outer 9 contraction fresh 1920 RMSE 0.3651
+outer 9 open fresh 1920 RMSE 0.35916
+outer 9 euclidean fresh 1920 RMSE 0.38833
+outer 9 exact fresh 1920 RMSE 0.35663
+outer 12 rl fresh None RMSE 0.1132
+outer 12 contraction fresh 1920 RMSE 0.353
+outer 12 open fresh 0 RMSE 5.53132
+outer 12 euclidean fresh 0 RMSE 5.53132
+outer 12 exact fresh 1920 RMSE 0.34237

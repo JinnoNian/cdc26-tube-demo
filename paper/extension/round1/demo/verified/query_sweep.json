@@ -1,0 +1,295 @@
+{
+  "recomputed": [
+    {
+      "horizon": 3,
+      "total": 144,
+      "counts": {
+        "contraction": 25,
+        "open": 28,
+        "euclidean": 19,
+        "exact": 25
+      },
+      "admittedCounts": {
+        "contraction": 2,
+        "open": 3,
+        "euclidean": 2,
+        "exact": 2
+      }
+    },
+    {
+      "horizon": 5,
+      "total": 144,
+      "counts": {
+        "contraction": 79,
+        "open": 80,
+        "euclidean": 78,
+        "exact": 79
+      },
+      "admittedCounts": {
+        "contraction": 48,
+        "open": 52,
+        "euclidean": 38,
+        "exact": 48
+      }
+    },
+    {
+      "horizon": 7,
+      "total": 144,
+      "counts": {
+        "contraction": 99,
+        "open": 104,
+        "euclidean": 96,
+        "exact": 101
+      },
+      "admittedCounts": {
+        "contraction": 77,
+        "open": 77,
+        "euclidean": 69,
+        "exact": 77
+      }
+    },
+    {
+      "horizon": 8,
+      "total": 144,
+      "counts": {
+        "contraction": 111,
+        "open": 114,
+        "euclidean": 106,
+        "exact": 113
+      },
+      "admittedCounts": {
+        "contraction": 83,
+        "open": 87,
+        "euclidean": 77,
+        "exact": 86
+      }
+    },
+    {
+      "horizon": 9,
+      "total": 144,
+      "counts": {
+        "contraction": 117,
+        "open": 118,
+        "euclidean": 110,
+        "exact": 118
+      },
+      "admittedCounts": {
+        "contraction": 91,
+        "open": 90,
+        "euclidean": 82,
+        "exact": 93
+      }
+    },
+    {
+      "horizon": 10,
+      "total": 144,
+      "counts": {
+        "contraction": 118,
+        "open": 118,
+        "euclidean": 114,
+        "exact": 119
+      },
+      "admittedCounts": {
+        "contraction": 92,
+        "open": 92,
+        "euclidean": 87,
+        "exact": 96
+      }
+    },
+    {
+      "horizon": 11,
+      "total": 144,
+      "counts": {
+        "contraction": 118,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 119
+      },
+      "admittedCounts": {
+        "contraction": 95,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 98
+      }
+    },
+    {
+      "horizon": 12,
+      "total": 144,
+      "counts": {
+        "contraction": 118,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 119
+      },
+      "admittedCounts": {
+        "contraction": 95,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 98
+      }
+    },
+    {
+      "horizon": 16,
+      "total": 144,
+      "counts": {
+        "contraction": 118,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 119
+      },
+      "admittedCounts": {
+        "contraction": 95,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 98
+      }
+    }
+  ],
+  "archived": [
+    {
+      "horizon": 3,
+      "total": 144,
+      "counts": {
+        "contraction": 25,
+        "open": 28,
+        "euclidean": 19,
+        "exact": 25
+      },
+      "admittedCounts": {
+        "contraction": 2,
+        "open": 3,
+        "euclidean": 2,
+        "exact": 2
+      }
+    },
+    {
+      "horizon": 5,
+      "total": 144,
+      "counts": {
+        "contraction": 79,
+        "open": 80,
+        "euclidean": 78,
+        "exact": 79
+      },
+      "admittedCounts": {
+        "contraction": 48,
+        "open": 52,
+        "euclidean": 38,
+        "exact": 48
+      }
+    },
+    {
+      "horizon": 7,
+      "total": 144,
+      "counts": {
+        "contraction": 99,
+        "open": 104,
+        "euclidean": 96,
+        "exact": 101
+      },
+      "admittedCounts": {
+        "contraction": 77,
+        "open": 77,
+        "euclidean": 69,
+        "exact": 77
+      }
+    },
+    {
+      "horizon": 8,
+      "total": 144,
+      "counts": {
+        "contraction": 111,
+        "open": 114,
+        "euclidean": 106,
+        "exact": 113
+      },
+      "admittedCounts": {
+        "contraction": 83,
+        "open": 87,
+        "euclidean": 77,
+        "exact": 86
+      }
+    },
+    {
+      "horizon": 9,
+      "total": 144,
+      "counts": {
+        "contraction": 117,
+        "open": 118,
+        "euclidean": 110,
+        "exact": 118
+      },
+      "admittedCounts": {
+        "contraction": 91,
+        "open": 90,
+        "euclidean": 82,
+        "exact": 93
+      }
+    },
+    {
+      "horizon": 10,
+      "total": 144,
+      "counts": {
+        "contraction": 118,
+        "open": 118,
+        "euclidean": 114,
+        "exact": 119
+      },
+      "admittedCounts": {
+        "contraction": 92,
+        "open": 92,
+        "euclidean": 87,
+        "exact": 96
+      }
+    },
+    {
+      "horizon": 11,
+      "total": 144,
+      "counts": {
+        "contraction": 118,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 119
+      },
+      "admittedCounts": {
+        "contraction": 95,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 98
+      }
+    },
+    {
+      "horizon": 12,
+      "total": 144,
+      "counts": {
+        "contraction": 118,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 119
+      },
+      "admittedCounts": {
+        "contraction": 95,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 98
+      }
+    },
+    {
+      "horizon": 16,
+      "total": 144,
+      "counts": {
+        "contraction": 118,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 119
+      },
+      "admittedCounts": {
+        "contraction": 95,
+        "open": 0,
+        "euclidean": 0,
+        "exact": 98
+      }
+    }
+  ],
+  "identical": true
+}

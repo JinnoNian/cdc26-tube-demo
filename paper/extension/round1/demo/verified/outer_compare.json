@@ -1,0 +1,312 @@
+[
+  {
+    "model": "outer",
+    "horizon": 9,
+    "method": "rl",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": null,
+      "freshCount": null,
+      "calls": 0,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 1920,
+      "admissionRate": 1.0,
+      "meanIntervention": 0.0,
+      "rmsTrackingError": 0.11319892145028256,
+      "violationEpisodes": 24,
+      "airspaceViolationEpisodes": 24,
+      "violations": 575,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.982665835484568e-09,
+      "requests": 4.974593625917123e-09,
+      "actions": 4.974593625917123e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 9,
+    "method": "contraction",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": 1.0,
+      "freshCount": 1920,
+      "calls": 1920,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 1365,
+      "admissionRate": 0.7109375,
+      "meanIntervention": 0.6939208865225222,
+      "rmsTrackingError": 0.3651029918561998,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.998861213856287e-09,
+      "requests": 4.9719192096731035e-09,
+      "actions": 4.97152863321304e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 9,
+    "method": "open",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": 1.0,
+      "freshCount": 1920,
+      "calls": 1920,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 1363,
+      "admissionRate": 0.7098958333333333,
+      "meanIntervention": 0.6795476155099717,
+      "rmsTrackingError": 0.35916196681167845,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.9817274749841545e-09,
+      "requests": 4.9719192096731035e-09,
+      "actions": 4.97152863321304e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 9,
+    "method": "euclidean",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": 1.0,
+      "freshCount": 1920,
+      "calls": 1920,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 1345,
+      "admissionRate": 0.7005208333333334,
+      "meanIntervention": 0.7497921622692336,
+      "rmsTrackingError": 0.3883290007037575,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 5.0002864071529984e-09,
+      "requests": 4.9852033889852265e-09,
+      "actions": 5.470345260105702e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 9,
+    "method": "exact",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": 1.0,
+      "freshCount": 1920,
+      "calls": 1920,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 1370,
+      "admissionRate": 0.7135416666666666,
+      "meanIntervention": 0.674347670483541,
+      "rmsTrackingError": 0.35662972710309865,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.981763446210152e-09,
+      "requests": 4.9719192096731035e-09,
+      "actions": 4.97152863321304e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 12,
+    "method": "rl",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": null,
+      "freshCount": null,
+      "calls": 0,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 1920,
+      "admissionRate": 1.0,
+      "meanIntervention": 0.0,
+      "rmsTrackingError": 0.11319892145028256,
+      "violationEpisodes": 24,
+      "airspaceViolationEpisodes": 24,
+      "violations": 575,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.982665835484568e-09,
+      "requests": 4.974593625917123e-09,
+      "actions": 4.974593625917123e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 12,
+    "method": "contraction",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": 1.0,
+      "freshCount": 1920,
+      "calls": 1920,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 1392,
+      "admissionRate": 0.725,
+      "meanIntervention": 0.6677607079584827,
+      "rmsTrackingError": 0.3530033371116948,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 5.717079587519436e-09,
+      "requests": 7.901167720092417e-09,
+      "actions": 1.8129812540124135e-08,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 12,
+    "method": "open",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": 0.0,
+      "freshCount": 0,
+      "calls": 1920,
+      "fallbackCount": 1920,
+      "tailCount": 0,
+      "terminalCount": 1920,
+      "unchangedCount": 0,
+      "admissionRate": 0.0,
+      "meanIntervention": 4.322863422025659,
+      "rmsTrackingError": 5.531324547511057,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.989896940088556e-09,
+      "requests": 4.646024232002333e-09,
+      "actions": 4.980897732459466e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 12,
+    "method": "euclidean",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": 0.0,
+      "freshCount": 0,
+      "calls": 1920,
+      "fallbackCount": 1920,
+      "tailCount": 0,
+      "terminalCount": 1920,
+      "unchangedCount": 0,
+      "admissionRate": 0.0,
+      "meanIntervention": 4.322863422025659,
+      "rmsTrackingError": 5.531324547511057,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.989896940088556e-09,
+      "requests": 4.646024232002333e-09,
+      "actions": 4.980897732459466e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "outer",
+    "horizon": 12,
+    "method": "exact",
+    "seeds": 24,
+    "summaries": {
+      "freshRate": 1.0,
+      "freshCount": 1920,
+      "calls": 1920,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 1401,
+      "admissionRate": 0.7296875,
+      "meanIntervention": 0.6436986995096693,
+      "rmsTrackingError": 0.342372283448801,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0
+    },
+    "archived_field_count": 14,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.993413099674271e-09,
+      "requests": 4.990554192119134e-09,
+      "actions": 4.9867920903778895e-09,
+      "gusts": 4.958898680573753e-09
+    },
+    "display_seed_statuses_equal": true
+  }
+]

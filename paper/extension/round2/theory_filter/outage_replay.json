@@ -1,0 +1,38 @@
+{
+  "log_file": "stress.csv",
+  "source_sha256": "6db8f130e8fa8917bc8abb7b701d8abebba6fac3b2d16d9427b3df89ab34c822",
+  "seed": 862000,
+  "length": 150,
+  "horizon": 10,
+  "modes": {
+    "fresh": 134,
+    "tail": 11,
+    "terminal": 5
+  },
+  "independently_reconstructed_length_N_shifted_sequences": 150,
+  "largest_total_age_in_future_checks": 24,
+  "max_positive_physical_C_age_face_excess": 1.734723475976807e-18,
+  "max_center_replay_error": 0.0,
+  "max_action_replay_error": 1.7763568394002505e-15,
+  "minimum_nonzero_center_error_across_all_inherited_tail_steps": 0.0006293663061937771,
+  "minimum_slacks_over_fresh_and_virtually_shifted_plans": {
+    "stage_quadratic": 0.0001470129561289557,
+    "stage_domain": 0.02088441119521378,
+    "stage_input": 0.0,
+    "age_indexed_terminal": 0.004108117115154311
+  },
+  "first_terminal_measured_handoff": {
+    "t": 19,
+    "age": 10,
+    "endpoint_center": [
+      -0.06412141642252217,
+      0.06415155443284842
+    ],
+    "measured": [
+      -0.06357881491945135,
+      0.05631140030352537
+    ],
+    "measured_M_norm": 0.043368728132299715,
+    "terminal_radius": 0.12232104813712485
+  }
+}

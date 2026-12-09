@@ -1,0 +1,34 @@
+{
+  "horizon": 4,
+  "a": "9/10",
+  "b": "1/10",
+  "sigma": "1/100",
+  "taylor_slope_window": {
+    "delta": "174852392017577/2856658246041600",
+    "normal_pq": [
+      "3/88",
+      "1"
+    ],
+    "shared_history": "88813/8800000",
+    "enumerated_primal_support": "88813/8800000",
+    "independent_impulse_histories": "1691400862764374269/167590617101107200000",
+    "gap": "11604059756797/167590617101107200000",
+    "gap_decimal": 6.924050974641549e-08,
+    "mode_histories": 8,
+    "disturbances_per_history": 16
+  },
+  "wider_r1_window": {
+    "delta": "1/16",
+    "normal_pq": [
+      "4/115",
+      "1"
+    ],
+    "shared_history": "928673/92000000",
+    "enumerated_primal_support": "928673/92000000",
+    "independent_impulse_histories": "928683/92000000",
+    "gap": "1/9200000",
+    "gap_decimal": 1.0869565217391305e-07,
+    "mode_histories": 8,
+    "disturbances_per_history": 16
+  }
+}

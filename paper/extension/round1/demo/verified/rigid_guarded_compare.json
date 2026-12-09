@@ -1,0 +1,598 @@
+[
+  {
+    "model": "rigid_guarded",
+    "horizon": 9,
+    "method": "rl",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": null,
+      "freshCount": null,
+      "calls": 0,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 640,
+      "admissionRate": 1.0,
+      "meanIntervention": 0.0,
+      "rmsTrackingError": 0.433841756652449,
+      "violationEpisodes": 8,
+      "airspaceViolationEpisodes": 8,
+      "violations": 249,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 8,
+      "outsideGeofenceSubsteps": 3516,
+      "speedViolationSubsteps": 1512,
+      "speedViolationEpisodes": 8,
+      "commandClipSteps": 0,
+      "motorSaturationSubsteps": 0,
+      "peakAxisSpeed": 4.273455009830845,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 566,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.3639442529794491,
+      "peakTiltDeg": 26.369166795702036,
+      "closestWallM": -1.7944252883792533
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.994615832032423e-09,
+      "requests": 4.956689059198993e-09,
+      "actions": 4.956689059198993e-09,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 9,
+    "method": "contraction",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": 0.8,
+      "freshCount": 512,
+      "calls": 640,
+      "fallbackCount": 128,
+      "tailCount": 128,
+      "terminalCount": 0,
+      "unchangedCount": 243,
+      "admissionRate": 0.3796875,
+      "meanIntervention": 1.3473983329145576,
+      "rmsTrackingError": 0.9148981561784689,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 0,
+      "outsideGeofenceSubsteps": 0,
+      "speedViolationSubsteps": 0,
+      "speedViolationEpisodes": 0,
+      "commandClipSteps": 82,
+      "motorSaturationSubsteps": 90,
+      "peakAxisSpeed": 2.6784400801481336,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 577,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.6562340188977631,
+      "peakTiltDeg": 26.36656571220487,
+      "closestWallM": 0.11690093443080851
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {
+      "meanIntervention": {
+        "rerun": 1.3473983329145576,
+        "archived": 1.34729859
+      },
+      "rmsTrackingError": {
+        "rerun": 0.9148981561784689,
+        "archived": 0.91490078
+      },
+      "peakTiltDeg": {
+        "rerun": 26.36656571220487,
+        "archived": 26.36656555
+      }
+    },
+    "display_seed_max_absolute_deviation": {
+      "states": 1.4505240239381934e-05,
+      "requests": 3.558764891820054e-05,
+      "actions": 0.0001335423143051795,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 9,
+    "method": "open",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": 0.715625,
+      "freshCount": 458,
+      "calls": 640,
+      "fallbackCount": 182,
+      "tailCount": 179,
+      "terminalCount": 3,
+      "unchangedCount": 191,
+      "admissionRate": 0.2984375,
+      "meanIntervention": 1.6101696477484517,
+      "rmsTrackingError": 1.0967115713209086,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 0,
+      "outsideGeofenceSubsteps": 0,
+      "speedViolationSubsteps": 0,
+      "speedViolationEpisodes": 0,
+      "commandClipSteps": 2,
+      "motorSaturationSubsteps": 107,
+      "peakAxisSpeed": 2.7483700212114877,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 591,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.6563472392595845,
+      "peakTiltDeg": 25.578596277249666,
+      "closestWallM": 0.08300381228805742
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {
+      "unchangedCount": {
+        "rerun": 191.0,
+        "archived": 190.0
+      },
+      "admissionRate": {
+        "rerun": 0.2984375,
+        "archived": 0.296875
+      },
+      "meanIntervention": {
+        "rerun": 1.6101696477484517,
+        "archived": 1.60933623
+      },
+      "rmsTrackingError": {
+        "rerun": 1.0967115713209086,
+        "archived": 1.08425146
+      }
+    },
+    "display_seed_max_absolute_deviation": {
+      "states": 0.0012288801294393359,
+      "requests": 0.004181952784786058,
+      "actions": 0.01271542290860217,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 9,
+    "method": "euclidean",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": 0.83125,
+      "freshCount": 532,
+      "calls": 640,
+      "fallbackCount": 108,
+      "tailCount": 108,
+      "terminalCount": 0,
+      "unchangedCount": 239,
+      "admissionRate": 0.3734375,
+      "meanIntervention": 1.4725594226921181,
+      "rmsTrackingError": 1.0271277609499336,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 0,
+      "outsideGeofenceSubsteps": 0,
+      "speedViolationSubsteps": 0,
+      "speedViolationEpisodes": 0,
+      "commandClipSteps": 79,
+      "motorSaturationSubsteps": 93,
+      "peakAxisSpeed": 2.711038915358497,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 576,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.6535802696147969,
+      "peakTiltDeg": 25.065465594892583,
+      "closestWallM": 0.4437414507901396
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {
+      "meanIntervention": {
+        "rerun": 1.4725594226921181,
+        "archived": 1.47276435
+      },
+      "rmsTrackingError": {
+        "rerun": 1.0271277609499336,
+        "archived": 1.02717961
+      },
+      "commandClipSteps": {
+        "rerun": 79.0,
+        "archived": 80.0
+      },
+      "peakAxisSpeed": {
+        "rerun": 2.711038915358497,
+        "archived": 2.71076342
+      },
+      "peakMetricResidual": {
+        "rerun": 0.6535802696147969,
+        "archived": 0.65359072
+      },
+      "peakTiltDeg": {
+        "rerun": 25.065465594892583,
+        "archived": 25.06494168
+      },
+      "closestWallM": {
+        "rerun": 0.4437414507901396,
+        "archived": 0.44384542
+      }
+    },
+    "display_seed_max_absolute_deviation": {
+      "states": 1.2859029063783112e-08,
+      "requests": 6.231501137321516e-08,
+      "actions": 6.610540292939504e-08,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 9,
+    "method": "exact",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": 0.7984375,
+      "freshCount": 511,
+      "calls": 640,
+      "fallbackCount": 129,
+      "tailCount": 129,
+      "terminalCount": 0,
+      "unchangedCount": 241,
+      "admissionRate": 0.3765625,
+      "meanIntervention": 1.3454049460657618,
+      "rmsTrackingError": 0.9159832642085115,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 0,
+      "outsideGeofenceSubsteps": 0,
+      "speedViolationSubsteps": 0,
+      "speedViolationEpisodes": 0,
+      "commandClipSteps": 77,
+      "motorSaturationSubsteps": 90,
+      "peakAxisSpeed": 2.7245203054159863,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 581,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.6635910022276041,
+      "peakTiltDeg": 26.37981936854092,
+      "closestWallM": 0.09620088761758261
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {
+      "meanIntervention": {
+        "rerun": 1.3454049460657618,
+        "archived": 1.34540503
+      },
+      "rmsTrackingError": {
+        "rerun": 0.9159832642085115,
+        "archived": 0.91598334
+      }
+    },
+    "display_seed_max_absolute_deviation": {
+      "states": 4.998516711651746e-09,
+      "requests": 4.973680689523974e-09,
+      "actions": 4.947749876471619e-09,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 12,
+    "method": "rl",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": null,
+      "freshCount": null,
+      "calls": 0,
+      "fallbackCount": 0,
+      "tailCount": 0,
+      "terminalCount": 0,
+      "unchangedCount": 640,
+      "admissionRate": 1.0,
+      "meanIntervention": 0.0,
+      "rmsTrackingError": 0.433841756652449,
+      "violationEpisodes": 8,
+      "airspaceViolationEpisodes": 8,
+      "violations": 249,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 8,
+      "outsideGeofenceSubsteps": 3516,
+      "speedViolationSubsteps": 1512,
+      "speedViolationEpisodes": 8,
+      "commandClipSteps": 0,
+      "motorSaturationSubsteps": 0,
+      "peakAxisSpeed": 4.273455009830845,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 566,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.3639442529794491,
+      "peakTiltDeg": 26.369166795702036,
+      "closestWallM": -1.7944252883792533
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.994615832032423e-09,
+      "requests": 4.956689059198993e-09,
+      "actions": 4.956689059198993e-09,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 12,
+    "method": "contraction",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": 0.784375,
+      "freshCount": 502,
+      "calls": 640,
+      "fallbackCount": 138,
+      "tailCount": 138,
+      "terminalCount": 0,
+      "unchangedCount": 255,
+      "admissionRate": 0.3984375,
+      "meanIntervention": 1.3798145605910024,
+      "rmsTrackingError": 0.8815780073092838,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 0,
+      "outsideGeofenceSubsteps": 0,
+      "speedViolationSubsteps": 0,
+      "speedViolationEpisodes": 0,
+      "commandClipSteps": 81,
+      "motorSaturationSubsteps": 77,
+      "peakAxisSpeed": 2.7077337946467153,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 575,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.7060499228863798,
+      "peakTiltDeg": 24.430198059205583,
+      "closestWallM": 0.049194450372584075
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {
+      "unchangedCount": {
+        "rerun": 255.0,
+        "archived": 254.0
+      },
+      "admissionRate": {
+        "rerun": 0.3984375,
+        "archived": 0.396875
+      },
+      "meanIntervention": {
+        "rerun": 1.3798145605910024,
+        "archived": 1.38108241
+      },
+      "rmsTrackingError": {
+        "rerun": 0.8815780073092838,
+        "archived": 0.88459846
+      },
+      "motorSaturationSubsteps": {
+        "rerun": 77.0,
+        "archived": 74.0
+      },
+      "peakAxisSpeed": {
+        "rerun": 2.7077337946467153,
+        "archived": 2.70608189
+      },
+      "outsideMetricBoundSteps": {
+        "rerun": 575.0,
+        "archived": 572.0
+      },
+      "peakMetricResidual": {
+        "rerun": 0.7060499228863798,
+        "archived": 0.70604999
+      },
+      "peakTiltDeg": {
+        "rerun": 24.430198059205583,
+        "archived": 24.42965097
+      },
+      "closestWallM": {
+        "rerun": 0.049194450372584075,
+        "archived": 0.04919595
+      }
+    },
+    "display_seed_max_absolute_deviation": {
+      "states": 0.027257368609002297,
+      "requests": 0.1277773087075851,
+      "actions": 0.12777730870499213,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 12,
+    "method": "open",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": 0.0,
+      "freshCount": 0,
+      "calls": 640,
+      "fallbackCount": 640,
+      "tailCount": 0,
+      "terminalCount": 640,
+      "unchangedCount": 0,
+      "admissionRate": 0.0,
+      "meanIntervention": 4.330800528167471,
+      "rmsTrackingError": 5.442216454038481,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 0,
+      "outsideGeofenceSubsteps": 0,
+      "speedViolationSubsteps": 0,
+      "speedViolationEpisodes": 0,
+      "commandClipSteps": 0,
+      "motorSaturationSubsteps": 0,
+      "peakAxisSpeed": 0.09461379817281278,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 88,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.03331416256069569,
+      "peakTiltDeg": 1.4853640044918521,
+      "closestWallM": 1.541591436709514
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.983286255866304e-09,
+      "requests": 4.956582588810932e-09,
+      "actions": 4.98908717116997e-09,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 12,
+    "method": "euclidean",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": 0.0,
+      "freshCount": 0,
+      "calls": 640,
+      "fallbackCount": 640,
+      "tailCount": 0,
+      "terminalCount": 640,
+      "unchangedCount": 0,
+      "admissionRate": 0.0,
+      "meanIntervention": 4.330800528167471,
+      "rmsTrackingError": 5.442216454038481,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 0,
+      "outsideGeofenceSubsteps": 0,
+      "speedViolationSubsteps": 0,
+      "speedViolationEpisodes": 0,
+      "commandClipSteps": 0,
+      "motorSaturationSubsteps": 0,
+      "peakAxisSpeed": 0.09461379817281278,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 88,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.03331416256069569,
+      "peakTiltDeg": 1.4853640044918521,
+      "closestWallM": 1.541591436709514
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {},
+    "display_seed_max_absolute_deviation": {
+      "states": 4.983286255866304e-09,
+      "requests": 4.956582588810932e-09,
+      "actions": 4.98908717116997e-09,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  },
+  {
+    "model": "rigid_guarded",
+    "horizon": 12,
+    "method": "exact",
+    "seeds": 8,
+    "summaries": {
+      "freshRate": 0.7828125,
+      "freshCount": 501,
+      "calls": 640,
+      "fallbackCount": 139,
+      "tailCount": 139,
+      "terminalCount": 0,
+      "unchangedCount": 259,
+      "admissionRate": 0.4046875,
+      "meanIntervention": 1.3692986664872975,
+      "rmsTrackingError": 0.8897969458145238,
+      "violationEpisodes": 0,
+      "airspaceViolationEpisodes": 0,
+      "violations": 0,
+      "inputViolations": 0,
+      "episodes": 8,
+      "executedEpisodes": 8,
+      "outsideGeofenceEpisodes": 0,
+      "outsideGeofenceSubsteps": 0,
+      "speedViolationSubsteps": 0,
+      "speedViolationEpisodes": 0,
+      "commandClipSteps": 79,
+      "motorSaturationSubsteps": 84,
+      "peakAxisSpeed": 2.7242617115607275,
+      "integratedSubsteps": 12800,
+      "measuredSteps": 640,
+      "outsideMetricBoundSteps": 569,
+      "outsideWindImageSteps": 640,
+      "peakMetricResidual": 0.6485974751417336,
+      "peakTiltDeg": 24.487032116218472,
+      "closestWallM": 0.0218032213117878
+    },
+    "archived_field_count": 30,
+    "differences_over_5.1e-8": {
+      "meanIntervention": {
+        "rerun": 1.3692986664872975,
+        "archived": 1.36929876
+      },
+      "peakAxisSpeed": {
+        "rerun": 2.7242617115607275,
+        "archived": 2.72426093
+      },
+      "peakMetricResidual": {
+        "rerun": 0.6485974751417336,
+        "archived": 0.64859724
+      },
+      "peakTiltDeg": {
+        "rerun": 24.487032116218472,
+        "archived": 24.48703249
+      }
+    },
+    "display_seed_max_absolute_deviation": {
+      "states": 5.312623778397363e-09,
+      "requests": 8.725820288546515e-09,
+      "actions": 1.1070618866071413e-08,
+      "gusts": 4.980508394591965e-09
+    },
+    "display_seed_statuses_equal": true
+  }
+]

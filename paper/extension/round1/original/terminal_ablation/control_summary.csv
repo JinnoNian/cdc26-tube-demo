@@ -1,0 +1,5 @@
+horizon,paired_initial_certificates,fixed_initialized,fixed_common_steps,fixed_common_abs_intervention,fixed_losses,fixed_safety_violations,fixed_input_violations,fixed_domain_violations,finite_initialized,finite_common_steps,finite_common_abs_intervention,finite_losses,finite_safety_violations,finite_input_violations,finite_domain_violations
+2,37,37,5550,1.945136282861913,0,0,0,0,44,5550,1.439200137644304,0,0,0,0
+4,43,43,6450,1.1901906029269969,0,0,0,0,46,6450,0.8706585391570762,0,0,0,0
+6,49,49,7350,0.7749544846496956,0,0,0,0,50,7350,0.5556597348579813,0,0,0,0
+10,50,50,7500,0.36142520031872316,0,0,0,0,50,7500,0.36209944482964623,0,0,0,0

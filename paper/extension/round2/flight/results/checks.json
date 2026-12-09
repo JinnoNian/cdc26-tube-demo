@@ -1,0 +1,62 @@
+{
+  "outer_predictor": {
+    "steps": 1920,
+    "nonimage": 0,
+    "M_exceeds": 0,
+    "effective_wind_exceeds": 0,
+    "max_abs_wind_identity_error": 1.2689502226770344e-15,
+    "M_peak": 0.026571868888375073
+  },
+  "rigid_guarded": {
+    "max_abs_vector_closure": 3.552713678800501e-15,
+    "max_abs_archived_state_error": 0.0,
+    "max_abs_archived_R_error": 3.3306690738754696e-16,
+    "M_peak_step": {
+      "seed": 8106,
+      "k": 40,
+      "residual_PV": [
+        [
+          -0.06953971993413777,
+          0.07843169043184611,
+          -0.0338882048631652
+        ],
+        [
+          -0.583907724977516,
+          0.6901256765437663,
+          -0.24317695460756633
+        ]
+      ],
+      "M_norm": 0.7060499228863798,
+      "defect_m": 0.01745318174597217
+    }
+  },
+  "rigid_unguarded": {
+    "max_abs_vector_closure": 4.496403249731884e-15,
+    "max_abs_archived_state_error": 0.0,
+    "max_abs_archived_R_error": 3.3306690738754696e-16,
+    "M_peak_step": {
+      "seed": 8104,
+      "k": 47,
+      "residual_PV": [
+        [
+          -0.041590247989582704,
+          -0.09574634160105175,
+          -0.026710014126655753
+        ],
+        [
+          -0.37228089265758213,
+          -0.8033790808688751,
+          -0.1841216981199265
+        ]
+      ],
+      "M_norm": 0.6833375388556893,
+      "defect_m": 0.018036143500278656
+    }
+  },
+  "rigid_pairing": {
+    "flight_seed": true,
+    "initial_state": true,
+    "waypoints": true,
+    "gust_sequence": true
+  }
+}

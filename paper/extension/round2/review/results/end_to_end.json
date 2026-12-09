@@ -1,0 +1,102 @@
+{
+  "checked_identical_files": [
+    "experiment/historical_regression.json",
+    "experiment/vertex_analysis/first_S1_gate.csv",
+    "experiment/vertex_analysis/changed_states.csv",
+    "experiment/vertex_analysis/first_action_divergence.csv",
+    "review/results/independent.json",
+    "theory_geometry/geometry_audit.json",
+    "theory_filter/audit.json",
+    "theory_filter/outage_replay.json",
+    "literature/switch_history_witness.json",
+    "figures/fig2_geometry.pdf",
+    "figures/fig1_factorial.svg",
+    "figures/fig2_geometry.png",
+    "figures/fig2_geometry.svg",
+    "figures/fig1_factorial.pdf",
+    "figures/fig1_factorial.png",
+    "figures/fig3_backup.png",
+    "figures/fig3_backup.pdf",
+    "figures/fig3_backup.svg",
+    "figures/historical_ablation.pdf",
+    "figures/historical_ablation.svg",
+    "figures/historical_ablation.png",
+    "flight/figures/flight_mismatch.png",
+    "flight/figures/flight_mismatch.pdf",
+    "flight/figures/flight_mismatch.svg",
+    "flight/results/per_flight.csv",
+    "flight/results/source_summary.csv",
+    "flight/results/residual_summary.csv",
+    "flight/results/checks.json",
+    "flight/results/terminal_gate.json"
+  ],
+  "matched_flight_arrays": 31,
+  "runs": [
+    {
+      "script": "experiment/regression.py",
+      "seconds": 2.917
+    },
+    {
+      "script": "experiment/formal.py",
+      "seconds": 9.593
+    },
+    {
+      "script": "experiment/audit_replay.py",
+      "seconds": 0.93
+    },
+    {
+      "script": "experiment/vertex_diagnostics.py",
+      "seconds": 0.409
+    },
+    {
+      "script": "review/independent_masks.py",
+      "seconds": 1.754
+    },
+    {
+      "script": "theory_geometry/verify_family.py",
+      "seconds": 0.826
+    },
+    {
+      "script": "theory_filter/audit.py",
+      "seconds": 0.234
+    },
+    {
+      "script": "theory_filter/replay_outage.py",
+      "seconds": 0.051
+    },
+    {
+      "script": "literature/check_switch_history.py",
+      "seconds": 0.024
+    },
+    {
+      "script": "figures/prepare_geometry.py",
+      "seconds": 0.071
+    },
+    {
+      "script": "figures/plot_geometry.py",
+      "seconds": 10.06
+    },
+    {
+      "script": "figures/plot_main.py",
+      "seconds": 0.778
+    },
+    {
+      "script": "figures/check_figures.py",
+      "seconds": 11.845
+    },
+    {
+      "script": "figures/plot_historical.py",
+      "seconds": 0.778
+    },
+    {
+      "script": "flight/analyze.py",
+      "seconds": 2.887
+    },
+    {
+      "script": "flight/plot.py",
+      "seconds": 0.525
+    }
+  ],
+  "formal_validation": "validation/audit.json",
+  "source": "bf72b1a7ba66bbb8d941280e861bfc4c69206bceea19be9593849e4b82281f00"
+}

@@ -1,0 +1,122 @@
+{
+  "constants_sha256": "3678e2cb74299e4b382eafa2367e92467515daacb679136f82ca2440e6189ee2",
+  "exact_rational": {
+    "outward_delta": "1/16",
+    "anchor_endpoint_minors": [
+      {
+        "d": "0",
+        "leading_minor": 0.1813643429227404,
+        "determinant": 0.0002859257369618355
+      },
+      {
+        "d": "1/16",
+        "leading_minor": 0.18692452029383427,
+        "determinant": 0.001155865370911491
+      }
+    ],
+    "degenerate_and_domain_checked": {
+      "0": {
+        "vertices": 1,
+        "representatives": 1,
+        "centers_tested": 357,
+        "S2_only_with_common_domain": 0
+      },
+      "1": {
+        "vertices": 2,
+        "representatives": 1,
+        "centers_tested": 357,
+        "S2_only_with_common_domain": 0
+      },
+      "2": {
+        "vertices": 4,
+        "representatives": 2,
+        "centers_tested": 357,
+        "S2_only_with_common_domain": 0
+      },
+      "3": {
+        "vertices": 6,
+        "representatives": 3,
+        "centers_tested": 357,
+        "S2_only_with_common_domain": 0
+      },
+      "6": {
+        "vertices": 6,
+        "representatives": 3,
+        "centers_tested": 357,
+        "S2_only_with_common_domain": 0
+      },
+      "10": {
+        "vertices": 6,
+        "representatives": 3,
+        "centers_tested": 357,
+        "S2_only_with_common_domain": 0
+      }
+    },
+    "strict_stage_witness": {
+      "k": 1,
+      "z": [
+        "499/1000",
+        "0"
+      ],
+      "S1_lhs": "251501/250000",
+      "S2_lhs": "996029/1000000"
+    },
+    "optional_terminal": {
+      "invariant_vertices_pq": [
+        [
+          "-1/100",
+          "-1/100"
+        ],
+        [
+          "127/16000",
+          "-17/1600"
+        ],
+        [
+          "1/100",
+          "-17/1600"
+        ],
+        [
+          "1/100",
+          "1/100"
+        ],
+        [
+          "-127/16000",
+          "17/1600"
+        ],
+        [
+          "-1/100",
+          "17/1600"
+        ]
+      ],
+      "endpoint_and_disturbance_images_checked": 24,
+      "max_M_norm_squared_exact": "7767648347138283/100000000000000000000",
+      "max_M_norm": 0.008813426318486065,
+      "uniform_ratio_slack_in_M_radius_lower": 0.0031674627174382354,
+      "h_lower_on_XR": 0.8339259975697234,
+      "anchor_stage_barrier_margin_upper": 0.39420852530583456,
+      "strict_terminal_witness_k": 10,
+      "z": [
+        "3/25",
+        "0"
+      ],
+      "T2_worst_norm": 0.1123759551263804,
+      "T1_norm_plus_eta_lower": 0.13662262055462654,
+      "r": 0.12232104813712485
+    }
+  },
+  "finite_precision_trajectory_checks": {
+    "source": "nonlinear sampled sine dynamics at nominal and actual state; every disturbance sign",
+    "initial_common_state": [
+      0.06,
+      0.0
+    ],
+    "nominal_terminal_law": "K z",
+    "ages": 12,
+    "initial_plan_horizon_for_interpretation": 4,
+    "transitions": 8190,
+    "leaves": 4096,
+    "max_distance_outside_oriented_polygon_faces": 5.854691731421724e-18,
+    "max_abs_Kx_minus_saved_action": 1.1102230246251565e-16,
+    "minimum_axis_domain_slack": 0.44
+  }
+}

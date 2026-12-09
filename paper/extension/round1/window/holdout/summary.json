@@ -1,0 +1,57 @@
+{
+  "original": {
+    "available": 1914,
+    "width": 16.15244755244755,
+    "paired_episode_count": 50,
+    "mean_abs_correction": 0.3633153308668309,
+    "cross_minus_method_mean": -0.007614913776748881,
+    "paired_bootstrap_95pct": [
+      -0.015708473143595213,
+      0.0012843565318536214
+    ]
+  },
+  "independent": {
+    "available": 1929,
+    "width": 16.3381018981019,
+    "paired_episode_count": 50,
+    "mean_abs_correction": 0.3583471531953314,
+    "cross_minus_method_mean": -0.00264673610524936,
+    "paired_bootstrap_95pct": [
+      -0.0058161687579563436,
+      0.00025219226429410856
+    ]
+  },
+  "cross": {
+    "available": 1933,
+    "width": 16.38052947052947,
+    "paired_episode_count": 50,
+    "mean_abs_correction": 0.3557004170900821,
+    "cross_minus_method_mean": 0.0,
+    "paired_bootstrap_95pct": [
+      0.0,
+      0.0
+    ]
+  },
+  "window2": {
+    "available": 1934,
+    "width": 16.39113886113886,
+    "paired_episode_count": 50,
+    "mean_abs_correction": 0.34483851356623574,
+    "cross_minus_method_mean": 0.010861903523846202,
+    "paired_bootstrap_95pct": [
+      0.0051039432321934005,
+      0.016713385021425893
+    ]
+  },
+  "polygon": {
+    "available": 1939,
+    "width": 16.435324675324676,
+    "paired_episode_count": 50,
+    "mean_abs_correction": 0.3500629917923115,
+    "cross_minus_method_mean": 0.005637425297770584,
+    "paired_bootstrap_95pct": [
+      0.0021076022845334086,
+      0.00953276462127496
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+\begin{table*}[t]\centering
+\caption{Complete results for the six primary configurations. The static columns use 2,000 test states and 1,001 grid first inputs per state. Feasible states admit at least one certified grid action; the mean width is 20 times the certified fraction of the input grid, averaged over all states. The closed-loop columns use 100 attempted episodes of 150 updates; initialization failures equal 100 minus the initialized count. Stored-plan updates execute the stored plan after a failed fresh-planning attempt. No row has terminal-feedback updates, certificate losses, or safety, domain or input violations.}\label{tab:full}
+\footnotesize
+\begin{tabular}{@{}rlrrrrrrr@{}}\toprule
+&& \multicolumn{3}{c}{Static test} & \multicolumn{4}{c}{Closed loop}\\\cmidrule(lr){3-5}\cmidrule(l){6-9}
+&& Feasible & Certified & Mean & Initialized & Executed & Fresh-plan & Stored-plan\\
+$N$ & Method & states & pairs & width & / 100 & updates & updates & updates\\\midrule
+2 & S0T0 & 990 & 368,381 & 3.6801 & 62 & 9,300 & 9,282 & 18\\
+2 & S0T1 & 1,202 & 592,157 & 5.9157 & 74 & 11,100 & 10,632 & 468\\
+2 & S1T0 & 990 & 368,381 & 3.6801 & 62 & 9,300 & 9,282 & 18\\
+2 & S1T1 & 1,202 & 592,157 & 5.9157 & 74 & 11,100 & 10,632 & 468\\
+2 & S2T0 & 990 & 368,381 & 3.6801 & 62 & 9,300 & 9,282 & 18\\
+2 & S2T1 & 1,202 & 592,157 & 5.9157 & 74 & 11,100 & 10,632 & 468\\
+\midrule
+4 & S0T0 & 1,208 & 724,610 & 7.2389 & 76 & 11,400 & 11,400 & 0\\
+4 & S0T1 & 1,412 & 969,184 & 9.6822 & 90 & 13,500 & 13,500 & 0\\
+4 & S1T0 & 1,209 & 725,411 & 7.2469 & 76 & 11,400 & 11,400 & 0\\
+4 & S1T1 & 1,412 & 970,236 & 9.6927 & 90 & 13,500 & 13,500 & 0\\
+4 & S2T0 & 1,209 & 725,443 & 7.2472 & 76 & 11,400 & 11,400 & 0\\
+4 & S2T1 & 1,412 & 970,284 & 9.6931 & 90 & 13,500 & 13,500 & 0\\
+\midrule
+6 & S0T0 & 1,490 & 1,044,818 & 10.4377 & 97 & 14,550 & 14,550 & 0\\
+6 & S0T1 & 1,715 & 1,264,127 & 12.6286 & 100 & 15,000 & 15,000 & 0\\
+6 & S1T0 & 1,492 & 1,046,145 & 10.4510 & 97 & 14,550 & 14,550 & 0\\
+6 & S1T1 & 1,715 & 1,265,966 & 12.6470 & 100 & 15,000 & 15,000 & 0\\
+6 & S2T0 & 1,492 & 1,046,208 & 10.4516 & 97 & 14,550 & 14,550 & 0\\
+6 & S2T1 & 1,715 & 1,266,060 & 12.6480 & 100 & 15,000 & 15,000 & 0\\
+\midrule
+10 & S0T0 & 1,900 & 1,606,661 & 16.0506 & 100 & 15,000 & 15,000 & 0\\
+10 & S0T1 & 1,900 & 1,613,854 & 16.1224 & 100 & 15,000 & 15,000 & 0\\
+10 & S1T0 & 1,932 & 1,632,991 & 16.3136 & 100 & 15,000 & 14,993 & 7\\
+10 & S1T1 & 1,932 & 1,660,414 & 16.5876 & 100 & 15,000 & 14,984 & 16\\
+10 & S2T0 & 1,935 & 1,635,031 & 16.3340 & 100 & 15,000 & 14,989 & 11\\
+10 & S2T1 & 1,935 & 1,664,150 & 16.6249 & 100 & 15,000 & 14,976 & 24\\
+\bottomrule\end{tabular}\end{table*}

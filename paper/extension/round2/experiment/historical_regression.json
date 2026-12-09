@@ -1,0 +1,161 @@
+{
+  "historical_state_seed": 7,
+  "historical_states": 2000,
+  "grid": 1001,
+  "comparisons": [
+    {
+      "method": "S0T0",
+      "N": 2,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S0T1",
+      "N": 2,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S1T0",
+      "N": 2,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "AT0",
+      "N": 2,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "IT0",
+      "N": 2,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "XT0",
+      "N": 2,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S0T0",
+      "N": 4,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S0T1",
+      "N": 4,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S1T0",
+      "N": 4,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "AT0",
+      "N": 4,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "IT0",
+      "N": 4,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "XT0",
+      "N": 4,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S0T0",
+      "N": 6,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S0T1",
+      "N": 6,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S1T0",
+      "N": 6,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "AT0",
+      "N": 6,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "IT0",
+      "N": 6,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "XT0",
+      "N": 6,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S0T0",
+      "N": 10,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S0T1",
+      "N": 10,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "S1T0",
+      "N": 10,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "AT0",
+      "N": 10,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "IT0",
+      "N": 10,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    },
+    {
+      "method": "XT0",
+      "N": 10,
+      "mismatched_pairs": 0,
+      "first_differences": []
+    }
+  ],
+  "max_quadratic_residual": 2.220446049250313e-16,
+  "degenerate_vertex_counts": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "full_grid_labels_checked": 48048000,
+  "nearest_checks": 288,
+  "max_rebuilt_plan_entry_difference": 3.9968028886505635e-15
+}

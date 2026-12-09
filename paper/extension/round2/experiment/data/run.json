@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-12-01T02:05:53.717293+00:00",
+  "registration_sha256": "d1a79c88102d1416ace1a50bdfff700a304ebba460da404b63a56ec4ac412936",
+  "python": "3.10.19 (main, Oct 21 2025, 16:37:10) [Clang 20.1.8 ]",
+  "numpy": "2.2.5",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "finished_utc": "2026-12-01T02:06:03.019557+00:00"
+}

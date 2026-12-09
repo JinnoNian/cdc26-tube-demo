@@ -1,0 +1,36 @@
+{
+  "dt": 0.2,
+  "substeps": 20,
+  "translation_transition": [
+    [
+      1.0,
+      0.196052675940812
+    ],
+    [
+      0.0,
+      0.9607894648118367
+    ]
+  ],
+  "force_cap": 33.99,
+  "velocity_cap": 169.95,
+  "residual_two_block_caps": [
+    1.4456184961721243,
+    7.837230484541179
+  ],
+  "M_ball_radius": 6.410905150071669,
+  "RHO": 0.7889233169326411,
+  "old_wind_M": 0.026574442640805263,
+  "saturated_radius": 30.372398584763705,
+  "finite_N12_radius": 28.60678120759878,
+  "guarded_terminal_r": 0.9031163823345392,
+  "unguarded_terminal_r": 0.9607625177043705,
+  "guarded_max_uniform_disturbance": 0.19062681040696727,
+  "unguarded_max_uniform_disturbance": 0.20279456545248323,
+  "inverted_rest_witness_dz": [
+    -0.23626152760991076,
+    -2.1631756413065717
+  ],
+  "inverted_rest_residual_M": 1.6149492703424644,
+  "witness_simulator_check": 1.3322676295501878e-15,
+  "inverted_witness_disturbance_minimum_saturated_radius": 7.651007429499452
+}

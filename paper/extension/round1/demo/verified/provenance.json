@@ -1,0 +1,21 @@
+{
+  "actual_revision": "cf6cf45627721904d146b5c0586111780f132d3f",
+  "expected_revision": "cf6cf45627721904d146b5c0586111780f132d3f",
+  "dirty_status": "",
+  "files_sha256": {
+    "scripts/train_flight_policy.py": "4e897d06ae355e95b260da41682b54f498471a16bd3f04dbde1ecaaf527bccbe",
+    "scripts/flight_experiment.py": "8f074fc30cb194426f3131367467dcb9398c948c1be863611e92af0f463ad4fe",
+    "scripts/rigidbody_validation.py": "7d811803e5749d87657f3c2dc41bfcc48bde2810970ba0714a4eb624a7c4b621",
+    "model/waypoint_policy.json": "d5763acf736e294b9448119b07caa4c8f25172d9f826a04419ebe7e33bee65ca",
+    "docs/data/flights.js": "7624f28cd64bb0def3ee10dddf6c35423fdf32cc19f3471bdf4e10a346eb55db",
+    "docs/data/rigidbody.js": "27f48712024f74ed0cee75cef329a9aef31cca13b482d6b413d70d2ff46bbeed",
+    "README.md": "4460ff7b81a6e4ff0787f560fcca80643692412df9bd4ed625601281ee09243c"
+  },
+  "python": "3.10.19",
+  "packages": {
+    "numpy": "2.2.5",
+    "scipy": "1.15.3",
+    "osqp": "1.0.5",
+    "matplotlib": "3.10.7"
+  }
+}

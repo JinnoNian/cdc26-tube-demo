@@ -1,0 +1,64 @@
+{
+  "exact_cosine_lower": "1253476731003223/1428329123020800",
+  "number_of_vertex_LMIs": 18,
+  "min_positive_LMI_leading_minor": 6.259843508854974e-05,
+  "min_positive_LMI_determinant": 2.952378976260279e-12,
+  "w_upper_exact": [
+    "472477687607/100000000000000",
+    "1/100",
+    "1/100"
+  ],
+  "rational_polygon_vertex_counts": [
+    1,
+    2,
+    4,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "seed": "none",
+  "common_worst_gradient_direction": [
+    4,
+    -1
+  ],
+  "margin_csv_divisor": 100000000000000,
+  "checked_stages": 21,
+  "certificate_minus_original_numerical_differences": {
+    "original": {
+      "certificate_minus_numerical_min": 0.0,
+      "certificate_minus_numerical_max": 1.5417e-12
+    },
+    "retuned": {
+      "certificate_minus_numerical_min": 0.0,
+      "certificate_minus_numerical_max": 4.796e-13
+    },
+    "independent": {
+      "certificate_minus_numerical_min": 0.0,
+      "certificate_minus_numerical_max": 1.5417e-12
+    },
+    "cross": {
+      "certificate_minus_numerical_min": 0.0,
+      "certificate_minus_numerical_max": 3.5333e-13
+    },
+    "polygon": {
+      "certificate_minus_numerical_min": -1.0000007526070804e-11,
+      "certificate_minus_numerical_max": 0.0
+    }
+  },
+  "csv_sha256": "772416bfd0a84ea6fbcbf405186af2643a9f61428169f7a5f4870efc21474211"
+}

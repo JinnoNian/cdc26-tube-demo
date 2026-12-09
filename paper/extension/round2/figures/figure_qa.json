@@ -1,0 +1,83 @@
+{
+  "sources": {
+    "static_cells": 24,
+    "geometry_finite_ages": [
+      1,
+      2,
+      3,
+      10
+    ],
+    "contrasts": 12,
+    "bootstrap_full_episodes": 20000,
+    "natural_mode_tables": 6,
+    "stress_updates": 150,
+    "stress_updates_shown": 35,
+    "max_width_abs_error": 1.7763568394002505e-15,
+    "max_contrast_or_interval_abs_error": 0.0,
+    "max_geometry_coordinate_abs_error": 0.0
+  },
+  "source_sha256": {
+    "static_masks.npz": "ffaa600766c25747300b80594780dc3646833f86eba83a75f90538650859f4f5",
+    "static_summary.csv": "2d916b0f01fbec701bbe1c19d22318fff8faed0e4b504a5db7a8592af31306de",
+    "geometry.csv": "03e8dbbdf59fab52a6ce4d13be703f20aeb49dba949e9365a33442464a8d486c",
+    "stress.csv": "6db8f130e8fa8917bc8abb7b701d8abebba6fac3b2d16d9427b3df89ab34c822",
+    "contrasts.csv": "b4661a286fdf966801a1ac6cffbed63219eb356d118f7d99764d455dca2a763b",
+    "closed_summary.csv": "336f99c3b8d3a3388e8c866807c530190cf5f7fe9f429d7bf9b01abb0e7a2a56",
+    "signals.npz": "e9bea8eaa6e8bb689857173307ee25d15b07beb21e7aec86020f73a1385a560c",
+    "steps_N2.npz": "78023b355c0b63dc8151fe3ceed553752d8c6e585954c67d61db23ce7a712890",
+    "steps_N4.npz": "f45bf345ad60e538d9aad77f2b2ca42283f220516f41935a475746528e966175",
+    "steps_N6.npz": "491d9695faca29bee40a736c831834be38ae6f56d3d273c5151179fb8f2f6d2e",
+    "steps_N10.npz": "a1d36cea682ed8d522ad5be7152c5ff3b934cbb0e819382b2347d08bf81d2b33"
+  },
+  "byte_identical_sha256": {
+    "data/geometry_vertices.csv": "3b82a724bfe08443788fc9c5aff0f64474f9ecf695fff8dc23a9931e7fa2cfe9",
+    "data/stage_test_rays.csv": "126cd225ad8da391cc0aa53021eeb1ce7057bc6c18f6e0527de2522ed4ebea4e",
+    "data/geometry.json": "ccfb403a044cdc759d3807f1eed1f8b1eb29f4ec731b52dd8eb18dc65e667c9c",
+    "fig1_factorial.pdf": "410c4dbfcda2e006d72100c79fda31db85ee5d926653e253166dce7b296d61e5",
+    "fig1_factorial.svg": "973a60a54a5c46b9abe6ef5b45c23784f55b2a419de556ec1cdca75a43f22de0",
+    "fig1_factorial.png": "62873566e6c1f44da5ca670a1ecbb31f0e9206288550b29853755e778cc336c1",
+    "fig2_geometry.pdf": "fb4162f0ab91e2ce6aee54f0e24302161b755466aa1e53978242d24a28a503a1",
+    "fig2_geometry.svg": "e383000089da89c3e6d6a19650e419c48461c7f84834f0fb78f4af20e3953927",
+    "fig2_geometry.png": "fbe0d8a2d84eeafd556788a2ebf44d6a47aa30fdd13edd6b06168bb9ebee2067",
+    "fig3_backup.pdf": "31072bdc57047189941e2a0cb4bf6cf7d7b17524db4b3bea7d26b43c23370ea3",
+    "fig3_backup.svg": "9b1481d2f54a73fd8fa36c47caea59b13539c8bddff969a0ab7d3253f27fd7b8",
+    "fig3_backup.png": "e26d0c9b22099338145a48c92e49d919df5720c8367ae1fc6b0c7c9dea088182"
+  },
+  "page_checks": {
+    "fig1_factorial": {
+      "neutral_rgb": true,
+      "pdf_fonts": [
+        "STIXGeneral-Regular"
+      ],
+      "width_pt": 507.6,
+      "height_pt": 345.6,
+      "dpi": 144,
+      "different_pdf_raster_pixels": 0,
+      "raster_pixels": 703072
+    },
+    "fig2_geometry": {
+      "neutral_rgb": true,
+      "pdf_fonts": [
+        "STIXGeneral-Regular",
+        "STIXGeneral-Italic"
+      ],
+      "width_pt": 507.6,
+      "height_pt": 201.6,
+      "dpi": 144,
+      "different_pdf_raster_pixels": 0,
+      "raster_pixels": 410464
+    },
+    "fig3_backup": {
+      "neutral_rgb": true,
+      "pdf_fonts": [
+        "STIXGeneral-Regular",
+        "STIXGeneral-Italic"
+      ],
+      "width_pt": 507.6,
+      "height_pt": 296.64,
+      "dpi": 144,
+      "different_pdf_raster_pixels": 0,
+      "raster_pixels": 603504
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "metrics_score": {
+    "original": 8.6195024749078,
+    "grid_single": 5.193875137504701,
+    "refined_single": 5.171349233202849,
+    "independent": 5.091107010701197,
+    "cross": 2.2856204345722215,
+    "window1": 6.2578139993735,
+    "window2": 5.434131551271741,
+    "window4": 4.138846063690869,
+    "polygon": 1.4155489934680259
+  },
+  "continuous_single_tuning": [
+    {
+      "start": "DE-107",
+      "initial": [
+        1.4720254608966248,
+        2.8793821395149592
+      ],
+      "params": [
+        1.4720343190458265,
+        2.879390709692087
+      ],
+      "score": 5.171349233202852,
+      "evaluations": 841
+    },
+    {
+      "start": "DE-211",
+      "initial": [
+        1.4720308674236413,
+        2.879375674917699
+      ],
+      "params": [
+        1.4720343105080986,
+        2.879390597433864
+      ],
+      "score": 5.171349233202849,
+      "evaluations": 787
+    },
+    {
+      "start": "DE-347",
+      "initial": [
+        1.4720353462623303,
+        2.8794002612687555
+      ],
+      "params": [
+        1.4720343317849554,
+        2.8793906819473687
+      ],
+      "score": 5.171349233202852,
+      "evaluations": 881
+    },
+    {
+      "start": "published-grid-start",
+      "initial": [
+        1.4143283692066417,
+        2.5
+      ],
+      "params": [
+        1.4720343110294127,
+        2.8793906043402258
+      ],
+      "score": 5.171349233202851,
+      "evaluations": 148
+    }
+  ],
+  "matrix_refined": [
+    [
+      27.283854710644086,
+      2.879390597433864
+    ],
+    [
+      2.879390597433864,
+      1.0
+    ]
+  ],
+  "rho_refined": 0.9091609858347881,
+  "shape_search": "[[a\u00b2+b\u00b2,b],[b,1]], .04<=a<=80, -20<=b<=28",
+  "code_sha256": {
+    "compare_bank.py": "88b6f68a86d4d6d5caa535635b47d9979f9c3ad41aa76ff59b4699e8615e0a83",
+    "run.py": "ccc0e5f7e12ecf2f45a7bbb9665bcc5b0ccaffa01ed7879ce4d703e4610ff7a2",
+    "compare.py": "90f40e340ade97366e761389d4df3aa58364156c5891a95b65e6f5b334bfaec0"
+  },
+  "primary_mask_order": "little-endian bits, axes: state, amplitude, method, horizon, action byte"
+}

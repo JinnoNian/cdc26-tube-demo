@@ -1,0 +1,20 @@
+test_browser_uses_same_data (test_certificate.ExportedCertificateTests) ... ok
+test_rendered_rings_and_face_margins (test_certificate.ExportedCertificateTests) ... ok
+test_sampled_disturbances_follow_model (test_certificate.ExportedCertificateTests) ... ok
+test_checkpoint_matches_held_out_rollouts (test_flight.FlightPolicyTest) ... ok
+test_all_methods_fly_with_identical_disturbances (test_flight.FlightTraceTest)
+Recover the physical input disturbance from measured state transitions. ... ok
+test_displayed_position_tubes_fit_the_geofence_at_every_station (test_flight.FlightTraceTest) ... ok
+test_first_actions_are_projections_and_exact_support_dominates_scalar (test_flight.FlightTraceTest)
+Reconstruct first-action intervals with independent LPs on an active step. ... ok
+test_no_fresh_initial_certificate_keeps_the_known_hover_backup (test_flight.FlightTraceTest) ... ok
+test_stored_plan_and_terminal_control_survive_a_solver_outage (test_flight.FlightTraceTest) ... ok
+test_terminal_invariance_and_every_initial_anchor (test_flight.FlightTraceTest) ... ok
+test_force_tracks_all_axes_through_attitude (test_rigidbody.RigidBodyTests) ... ok
+test_hover_equilibrium (test_rigidbody.RigidBodyTests) ... ok
+test_public_rigid_replay_uses_matched_actual_trajectory (test_rigidbody.RigidBodyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.109s
+
+OK

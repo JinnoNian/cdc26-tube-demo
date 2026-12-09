@@ -1,0 +1,26 @@
+{
+  "source_sha256": "aaab56a26911fad62d334855e6a069dacee64bea920d3164d130ec71778a916b",
+  "cosine_lower": "1253476731003223/1428329123020800",
+  "delta": "174852392017577/2856658246041600",
+  "position_scale_for_plot": 1000,
+  "vertices": {
+    "1": 2,
+    "2": 4,
+    "3": 6,
+    "10": 6,
+    "infty": 6
+  },
+  "barrier_gradient_support": 0.04097757927535614,
+  "probe": {
+    "z": [
+      0.0,
+      1.97
+    ],
+    "nominal_quadratic": 0.970225,
+    "S1_quadratic_plus_gradient": 1.011202579275356,
+    "S2_max_vertex_quadratic": 0.9866702357699912,
+    "S1_accepted": false,
+    "S2_accepted": true
+  },
+  "max_radial_boundary_residual": 4.440892098500626e-16
+}

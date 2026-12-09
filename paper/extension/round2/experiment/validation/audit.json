@@ -1,0 +1,104 @@
+{
+  "second_full_run": {
+    "byte_identical_files": [
+      "closed_summary.csv",
+      "contrasts.csv",
+      "episodes.csv",
+      "geometry.csv",
+      "inclusion_exceptions.json",
+      "inclusions.csv",
+      "static_summary.csv",
+      "static_witnesses.csv",
+      "stress.csv",
+      "trajectory_order_counterexamples.csv"
+    ],
+    "bit_identical_nonclock_arrays": {
+      "signals.npz": [
+        "seed",
+        "initial",
+        "winds",
+        "proposal_noise"
+      ],
+      "static_masks.npz": [
+        "states",
+        "grid",
+        "methods",
+        "horizons",
+        "packed"
+      ],
+      "steps_N10.npz": [
+        "f",
+        "a",
+        "float_names",
+        "int_names",
+        "mode_names",
+        "methods",
+        "seeds"
+      ],
+      "steps_N2.npz": [
+        "f",
+        "a",
+        "float_names",
+        "int_names",
+        "mode_names",
+        "methods",
+        "seeds"
+      ],
+      "steps_N4.npz": [
+        "f",
+        "a",
+        "float_names",
+        "int_names",
+        "mode_names",
+        "methods",
+        "seeds"
+      ],
+      "steps_N6.npz": [
+        "f",
+        "a",
+        "float_names",
+        "int_names",
+        "mode_names",
+        "methods",
+        "seeds"
+      ]
+    },
+    "timing_trial_design_identical": true,
+    "matching_metadata": {
+      "registration_sha256": "d1a79c88102d1416ace1a50bdfff700a304ebba460da404b63a56ec4ac412936",
+      "python": "3.10.19 (main, Oct 21 2025, 16:37:10) [Clang 20.1.8 ]",
+      "numpy": "2.2.5",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+    }
+  },
+  "registered_natural_episodes_all_cells": 3600,
+  "natural_applied_actions": 478350,
+  "natural_reconstructed_fresh_certificates": 475430,
+  "natural_tail_actions": 2920,
+  "stress": {
+    "method": "S2T1",
+    "N": 10,
+    "episode_cells": 1,
+    "applied_actions": 150,
+    "reconstructed_fresh_certificates": 134,
+    "tail_actions": 11,
+    "terminal_actions": 5,
+    "dynamics": 0.0,
+    "proposal": 1.7763568394002505e-15,
+    "continuity": 0.0,
+    "saved_plan_and_auxiliary_action": 1.7763568394002505e-15,
+    "certificate_age_set_excess": 0.0,
+    "candidate_stage_row_excess": 0.0,
+    "anchor_terminal_excess": 0.0
+  },
+  "maxima_by_check": {
+    "dynamics": 0.0,
+    "proposal": 3.552713678800501e-15,
+    "continuity": 0.0,
+    "saved_plan_and_auxiliary_action": 1.7763568394002505e-15,
+    "certificate_age_set_excess": 0.0,
+    "candidate_stage_row_excess": 0.0,
+    "anchor_terminal_excess": 0.0
+  }
+}

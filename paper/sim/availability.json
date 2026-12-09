@@ -1,0 +1,564 @@
+{
+  "meta": {
+    "n_samples": 2000,
+    "seed": 7,
+    "q_lo": 0.1,
+    "q_hi": 0.95,
+    "horizons": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "limits": {
+      "proposed": {
+        "N_terminal_max": null,
+        "N_barrier_max": null
+      },
+      "B1": {
+        "N_terminal_max": 9,
+        "N_barrier_max": 9
+      },
+      "B2": {
+        "N_terminal_max": 5,
+        "N_barrier_max": 6
+      }
+    }
+  },
+  "results": {
+    "proposed": {
+      "2": {
+        "availability": 0.512,
+        "width_mean": 3.9343856143856146,
+        "width_mean_avail": 7.684346903096904,
+        "comp_max": 3,
+        "comp_mean_avail": 1.34375,
+        "eps_N": 0.008986525618279381,
+        "r_term": 0.07410903919766595
+      },
+      "3": {
+        "availability": 0.568,
+        "width_mean": 6.081158841158841,
+        "width_mean_avail": 10.706265565420493,
+        "comp_max": 2,
+        "comp_mean_avail": 1.006161971830986,
+        "eps_N": 0.012830622983754973,
+        "r_term": 0.07410903919766595
+      },
+      "4": {
+        "availability": 0.626,
+        "width_mean": 7.601298701298701,
+        "width_mean_avail": 12.142649682585786,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.016297998807413956,
+        "r_term": 0.07410903919766595
+      },
+      "5": {
+        "availability": 0.6855,
+        "width_mean": 9.074975024975025,
+        "width_mean_avail": 13.238475601714114,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.019425571800354362,
+        "r_term": 0.07410903919766595
+      },
+      "6": {
+        "availability": 0.7695,
+        "width_mean": 10.777792207792208,
+        "width_mean_avail": 14.006227690438216,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.022246642639986606,
+        "r_term": 0.07410903919766595
+      },
+      "7": {
+        "availability": 0.8535,
+        "width_mean": 12.511828171828173,
+        "width_mean_avail": 14.65943546787132,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.02479124853733489,
+        "r_term": 0.07410903919766595
+      },
+      "8": {
+        "availability": 0.9165,
+        "width_mean": 14.141728271728272,
+        "width_mean_avail": 15.430145413778803,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.027086483056743042,
+        "r_term": 0.07410903919766595
+      },
+      "9": {
+        "availability": 0.956,
+        "width_mean": 15.525134865134866,
+        "width_mean_avail": 16.23968082127078,
+        "comp_max": 2,
+        "comp_mean_avail": 1.002092050209205,
+        "eps_N": 0.029156784593249198,
+        "r_term": 0.07410903919766595
+      },
+      "10": {
+        "availability": 0.9595,
+        "width_mean": 16.31793206793207,
+        "width_mean_avail": 17.006703562201217,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.03102419657917775,
+        "r_term": 0.07410903919766595
+      },
+      "11": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.032708602190485304,
+        "r_term": 0.07410903919766595
+      },
+      "12": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.03422793605188472,
+        "r_term": 0.07410903919766595
+      },
+      "13": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.035598375194866985,
+        "r_term": 0.07410903919766595
+      },
+      "14": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.03683451130183699,
+        "r_term": 0.07410903919766595
+      },
+      "15": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.037949506070323935,
+        "r_term": 0.07410903919766595
+      },
+      "16": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.038955231351499156,
+        "r_term": 0.07410903919766595
+      },
+      "17": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.03986239555511921,
+        "r_term": 0.07410903919766595
+      },
+      "18": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.0406806576667845,
+        "r_term": 0.07410903919766595
+      },
+      "19": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.04141873009150659,
+        "r_term": 0.07410903919766595
+      },
+      "20": {
+        "availability": 0.9595,
+        "width_mean": 16.395144855144856,
+        "width_mean_avail": 17.087175461328666,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0020844189682125,
+        "eps_N": 0.04208447141860591,
+        "r_term": 0.07410903919766595
+      }
+    },
+    "B1": {
+      "2": {
+        "availability": 0.616,
+        "width_mean": 6.214805194805194,
+        "width_mean_avail": 10.088969472086355,
+        "comp_max": 2,
+        "comp_mean_avail": 1.3425324675324675,
+        "eps_N": 0.010543608789641378,
+        "r_term": 0.11177743934748348
+      },
+      "3": {
+        "availability": 0.6545,
+        "width_mean": 8.08,
+        "width_mean_avail": 12.345301757066464,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0412528647822765,
+        "eps_N": 0.017709831814889703,
+        "r_term": 0.10461121632223515
+      },
+      "4": {
+        "availability": 0.6925,
+        "width_mean": 9.342617382617382,
+        "width_mean_avail": 13.491144234826544,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0007220216606498,
+        "eps_N": 0.026535443760785035,
+        "r_term": 0.09578560437633982
+      },
+      "5": {
+        "availability": 0.7345,
+        "width_mean": 10.046983016983019,
+        "width_mean_avail": 13.678669866552779,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.037404687704924104,
+        "r_term": 0.08491636043220074
+      },
+      "6": {
+        "availability": 0.76,
+        "width_mean": 10.546333666333666,
+        "width_mean_avail": 13.876754824123246,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.05079078088933489,
+        "r_term": 0.07153026724778996
+      },
+      "7": {
+        "availability": 0.7495,
+        "width_mean": 10.3497002997003,
+        "width_mean_avail": 13.808806270447365,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.0672765173087802,
+        "r_term": 0.05504453082834465
+      },
+      "8": {
+        "availability": 0.674,
+        "width_mean": 8.785714285714286,
+        "width_mean_avail": 13.035184400169564,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.08757964097207095,
+        "r_term": 0.0347414071650539
+      },
+      "9": {
+        "availability": 0.453,
+        "width_mean": 3.4632267732267734,
+        "width_mean_avail": 7.645092214628638,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.11258409451899636,
+        "r_term": 0.0097369536181285
+      },
+      "10": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.1433785036724406,
+        "r_term": -0.02105745553531574
+      },
+      "11": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.18130357303378777,
+        "r_term": -0.05898252489666292
+      },
+      "12": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.22801045670530398,
+        "r_term": -0.10568940856817913
+      },
+      "13": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.2855326450372242,
+        "r_term": -0.16321159690009934
+      },
+      "14": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.35637449725248427,
+        "r_term": -0.2340534491153594
+      },
+      "15": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.44362027441816015,
+        "r_term": -0.3212992262810353
+      },
+      "16": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.5510684197618685,
+        "r_term": -0.42874737162474363
+      },
+      "17": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.6833969325319367,
+        "r_term": -0.5610758843948118
+      },
+      "18": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.8463670353282569,
+        "r_term": -0.724045987191132
+      },
+      "19": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 1.0470740020240294,
+        "r_term": -0.9247529538869046
+      },
+      "20": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 1.2942560666421263,
+        "r_term": -1.1719350185050015
+      }
+    },
+    "B2": {
+      "2": {
+        "availability": 0.587,
+        "width_mean": 5.420529470529471,
+        "width_mean_avail": 9.23429211333811,
+        "comp_max": 3,
+        "comp_mean_avail": 1.3168654173764907,
+        "eps_N": 0.024649732040191438,
+        "r_term": 0.09906729383346466
+      },
+      "3": {
+        "availability": 0.5845,
+        "width_mean": 6.378151848151849,
+        "width_mean_avail": 10.912150296239263,
+        "comp_max": 2,
+        "comp_mean_avail": 1.0188195038494439,
+        "eps_N": 0.046111196925132596,
+        "r_term": 0.07882124691427972
+      },
+      "4": {
+        "availability": 0.523,
+        "width_mean": 5.282417582417581,
+        "width_mean_avail": 10.10022482297817,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.07755166790056918,
+        "r_term": 0.049161330690359425
+      },
+      "5": {
+        "availability": 0.333,
+        "width_mean": 0.8110989010989011,
+        "width_mean_avail": 2.4357324357324357,
+        "comp_max": 1,
+        "comp_mean_avail": 1.0,
+        "eps_N": 0.1236111154013254,
+        "r_term": 0.005710348188863554
+      },
+      "6": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.1910869717818598,
+        "r_term": -0.05794417686413261
+      },
+      "7": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.28993729329758683,
+        "r_term": -0.15119635038133727
+      },
+      "8": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.43475036552680396,
+        "r_term": -0.2878082858005857
+      },
+      "9": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.6468976359342958,
+        "r_term": -0.4879411105389784
+      },
+      "10": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 0.9576877023870749,
+        "r_term": -0.7811303360253833
+      },
+      "11": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 1.4129868218157253,
+        "r_term": -1.210644695070093
+      },
+      "12": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 2.07998783159221,
+        "r_term": -1.8398717218120504
+      },
+      "13": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 3.05712643796847,
+        "r_term": -2.7616724552336547
+      },
+      "14": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 4.488608312922302,
+        "r_term": -4.112085829141499
+      },
+      "15": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 6.585690901768747,
+        "r_term": -6.090405236265576
+      },
+      "16": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 9.657860701043885,
+        "r_term": -8.988590156693387
+      },
+      "17": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 14.158507135178834,
+        "r_term": -13.234353405412485
+      },
+      "18": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 20.751833561950843,
+        "r_term": -19.45428279539523
+      },
+      "19": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 30.410880102523127,
+        "r_term": -28.56631268261109
+      },
+      "20": {
+        "availability": 0.0,
+        "width_mean": 0.0,
+        "width_mean_avail": 0.0,
+        "comp_max": 0,
+        "comp_mean_avail": 0.0,
+        "eps_N": 44.56112446083533,
+        "r_term": -41.91519230160391
+      }
+    }
+  }
+}

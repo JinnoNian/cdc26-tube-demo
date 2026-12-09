@@ -1,0 +1,10 @@
+rigid_guarded 9 rl fresh None RMSE 0.43384
+rigid_guarded 9 contraction fresh 512 RMSE 0.9149
+rigid_guarded 9 open fresh 458 RMSE 1.09671
+rigid_guarded 9 euclidean fresh 532 RMSE 1.02713
+rigid_guarded 9 exact fresh 511 RMSE 0.91598
+rigid_guarded 12 rl fresh None RMSE 0.43384
+rigid_guarded 12 contraction fresh 502 RMSE 0.88158
+rigid_guarded 12 open fresh 0 RMSE 5.44222
+rigid_guarded 12 euclidean fresh 0 RMSE 5.44222
+rigid_guarded 12 exact fresh 501 RMSE 0.8898
